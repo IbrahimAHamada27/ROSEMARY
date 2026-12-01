@@ -54,7 +54,7 @@ export class ProductModalComponent {
     if (!current) return this.branchService.getDirectWhatsAppUrl(branch);
 
     const variantText = this.selectedVariant() ? ` (${this.selectedVariant()!.label})` : '';
-    const msg = `مرحباً Rosemary Kitchen (${branch.name})، أرغب في طلب: ${current.name}${variantText} (${this.displayPrice()} ج.م)`;
+    const msg = `مرحباً مطعم ROSEMARY (${branch.name})، أرغب في طلب: ${current.name}${variantText} (${this.displayPrice()} ج.م)`;
     return this.branchService.getDirectWhatsAppUrl(branch, msg);
   }
 

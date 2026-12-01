@@ -1,8 +1,8 @@
 import { RestaurantInfo } from '../models/branch.model';
 
 export const RESTAURANT_INFO: RestaurantInfo = {
-  name: 'Rosemary Kitchen',
-  nameAr: 'روزماري كيتشن',
+  name: 'ROSEMARY',
+  nameAr: 'مطعم روزماري',
   tagline: 'طعم زمان بنكهة روزماري',
   taglineEn: 'Taste of Heritage with a Rosemary Touch',
   services: ['Delivery', 'Takeaway'],
