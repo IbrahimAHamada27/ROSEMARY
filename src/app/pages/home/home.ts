@@ -28,11 +28,8 @@ export class HomeComponent {
 
   readonly galleryPhotos = [
     { src: 'images/brand/table-setting.png', alt: 'تجهيز المائدة بشعار روزماري', caption: 'ضيافة روزماري' },
-    { src: 'images/brand/apron-menu.png', alt: 'قائمة الطعام ومريلة الشيف الزيتونية', caption: 'تصميم الهوية والمنيو' },
     { src: 'images/brand/delivery-bag.png', alt: 'حقيبة التوصيل الورقية بشعار روزماري', caption: 'تغليف الطلبات (Delivery & Takeaway)' },
     { src: 'images/brand/packaging-box.png', alt: 'عبوة التغليف بلون التيراكوتا', caption: 'تغليف خاص يحفظ الحرارة' },
-    { src: 'images/brand/wrap-sandwich.png', alt: 'تغليف الساندوتشات بورق روزماري', caption: 'تقديم طازج يومياً' },
-    { src: 'images/brand/chef-uniform.png', alt: 'زي الطهاة الرسمي بشعار روزماري', caption: 'فريق مطبخ روزماري' },
   ];
 
   getWhatsAppUrl(branchId: 'sheraton' | 'obour'): string {
