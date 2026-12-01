@@ -5,7 +5,7 @@ export const RESTAURANT_INFO: RestaurantInfo = {
   nameAr: 'مطعم روزماري',
   tagline: 'طعم زمان بنكهة روزماري',
   taglineEn: 'Taste of Heritage with a Rosemary Touch',
-  services: ['Delivery', 'Takeaway'],
+  services: ['Dine-in (صالة)', 'Delivery', 'Takeaway'],
   cateringNote:
     'نوفر وجبات متكاملة للمصانع والشركات بمعايير عالية من الجودة والنظافة والتزام في المواعيد وتنوع في المنيو، كما نقدم خدمات كاترينج للأفراح والمناسبات بإدارة احترافية وطعم مميز.',
   charityNote:
@@ -17,11 +17,11 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       nameEn: 'Sheraton Branch',
       phone: '01019338661',
       whatsappInternational: '201019338661',
-      address: 'شيراتون — متاح لخدمات التوصيل والاستلام (Delivery & Takeaway)',
+      address: 'شيراتون — متاح صالة (Dine-in) وتوصيل واستلام',
       district: 'شيراتون',
-      services: ['Delivery', 'Takeaway'],
+      services: ['Dine-in (صالة)', 'Delivery', 'Takeaway'],
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sheraton+Cairo+Egypt',
-      highlight: 'يخدم منطقة شيراتون والمناطق المجاورة بخدمات التوصيل والاستلام من الفرع.',
+      highlight: 'يخدم منطقة شيراتون بصالة استقبال للضيوف وخدمات التوصيل والاستلام.',
     },
     {
       id: 'obour',
@@ -47,9 +47,9 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       whatsappInternational: '201116022063',
       address: 'مدينة العبور، الحي السادس، مول الحياة تاون',
       district: 'الحي السادس - مول الحياة تاون',
-      services: ['Delivery', 'Takeaway'],
+      services: ['Dine-in (صالة)', 'Delivery', 'Takeaway'],
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Al+Hayat+Town+Mall+El+Obour+City+Egypt',
-      highlight: 'فرعنا الجديد في مول الحياة تاون بالحي السادس — مدينة العبور لخدمة التوصيل والاستلام.',
+      highlight: 'فرعنا الجديد في مول الحياة تاون بالحي السادس — مدينة العبور بصالة استقبال وخدمات التوصيل والاستلام.',
     },
   ],
   socials: [
