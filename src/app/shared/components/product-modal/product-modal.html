@@ -1,0 +1,98 @@
+@if (item(); as product) {
+  <div class="modal-backdrop" (click)="close()">
+    <div
+      class="modal-panel royal-card"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="product.name"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-thumb" [class.logo-fallback]="isDefaultLogo()">
+            <img [src]="itemImage()" [alt]="product.name" />
+          </div>
+          <div>
+            <span class="modal-cat">{{ category()?.name }}</span>
+            <h2 class="modal-title">{{ product.name }}</h2>
+          </div>
+        </div>
+        <button type="button" class="close-btn" (click)="close()" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body">
+        @if (product.description || category()?.note) {
+          <p class="modal-desc">{{ product.description || category()?.note }}</p>
+        }
+
+        @if (product.variants && product.variants.length > 0) {
+          <div class="option-group">
+            <label class="group-label">الأحجام والأسعار المتوفرة:</label>
+            <div class="chips-grid">
+              @for (v of product.variants; track v.label) {
+                <button
+                  type="button"
+                  class="choice-chip"
+                  [class.active]="selectedVariant()?.label === v.label"
+                  (click)="selectedVariant.set(v)"
+                >
+                  <span>{{ v.label }}</span>
+                  <strong class="font-numbers">{{ v.price }} ج.م</strong>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (product.options && product.options.length > 0) {
+          <div class="option-group">
+            <label class="group-label">الاختيارات المتاحة:</label>
+            <div class="chips-grid">
+              @for (opt of product.options; track opt) {
+                <span class="choice-tag">{{ opt }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        @if (product.addons && product.addons.length > 0) {
+          <div class="option-group">
+            <label class="group-label">إضافات متوفرة عند الطلب:</label>
+            <div class="chips-grid">
+              @for (addon of product.addons; track addon.id) {
+                <span class="choice-tag">{{ addon.name }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="price-summary-row">
+          <span>السعر</span>
+          <strong class="font-numbers text-gold-gradient">{{ displayPrice() }} ج.م</strong>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a
+          [href]="getWhatsAppOrderUrl('obour')"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold full-btn"
+        >
+          طلب عبر واتساب (فرع العبور)
+        </a>
+        <a
+          [href]="getWhatsAppOrderUrl('sheraton')"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline-gold full-btn"
+        >
+          طلب عبر واتساب (فرع شيراتون)
+        </a>
+        <a [routerLink]="['/menu', product.id]" (click)="close()" class="detail-link">
+          عرض صفحة الصنف كاملة
+        </a>
+      </div>
+    </div>
+  </div>
+}

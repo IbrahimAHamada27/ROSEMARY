@@ -1,0 +1,113 @@
+<section class="detail-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <a routerLink="/">الرئيسية</a>
+      <span>/</span>
+      <a routerLink="/menu">المنيو</a>
+      @if (category(); as cat) {
+        <span>/</span>
+        <a routerLink="/menu" [queryParams]="{ section: cat.sectionType, category: cat.id }">{{ cat.name }}</a>
+      }
+      @if (item(); as product) {
+        <span>/</span>
+        <span class="current">{{ product.name }}</span>
+      }
+    </nav>
+
+    @if (item(); as product) {
+      <div class="detail-card royal-card">
+        <div class="detail-head">
+          <div class="detail-identity">
+            <div class="detail-media" [class.logo-fallback]="isDefaultLogo()">
+              <img [src]="itemImage()" [alt]="product.name" />
+            </div>
+            <div>
+              <span class="section-kicker">{{ category()?.nameEn }}</span>
+              <h1>{{ product.name }}</h1>
+              @if (product.description || category()?.note) {
+                <p class="detail-desc">{{ product.description || category()?.note }}</p>
+              }
+            </div>
+          </div>
+          <div class="price-tag">
+            <span class="font-numbers text-gold-gradient">{{ displayPrice() }}</span>
+            <small>ج.م</small>
+          </div>
+        </div>
+
+        @if (product.variants && product.variants.length > 0) {
+          <div class="detail-group">
+            <label>الأحجام والأسعار المتوفرة:</label>
+            <div class="chips">
+              @for (v of product.variants; track v.label) {
+                <button
+                  type="button"
+                  class="chip"
+                  [class.active]="selectedVariant()?.label === v.label"
+                  (click)="selectedVariant.set(v)"
+                >
+                  <span>{{ v.label }}</span>
+                  <strong class="font-numbers">{{ v.price }} ج.م</strong>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (product.options && product.options.length > 0) {
+          <div class="detail-group">
+            <label>الاختيارات المتاحة:</label>
+            <div class="chips">
+              @for (opt of product.options; track opt) {
+                <span class="chip">{{ opt }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        @if (product.addons && product.addons.length > 0) {
+          <div class="detail-group">
+            <label>إضافات متوفرة عند الطلب:</label>
+            <div class="chips">
+              @for (addon of product.addons; track addon.id) {
+                <span class="chip">{{ addon.name }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="detail-actions">
+          <a [href]="getDirectWhatsApp('obour')" target="_blank" rel="noopener noreferrer" class="btn-gold">
+            طلب عبر واتساب (فرع العبور)
+          </a>
+          <a [href]="getDirectWhatsApp('sheraton')" target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
+            طلب عبر واتساب (فرع شيراتون)
+          </a>
+          <a href="tel:01116022063" class="btn-crimson">
+            اتصال فرع العبور: <span class="font-numbers">01116022063</span>
+          </a>
+          <a href="tel:01019338661" class="btn-outline-gold">
+            اتصال فرع شيراتون: <span class="font-numbers">01019338661</span>
+          </a>
+        </div>
+      </div>
+
+      @if (relatedItems().length > 0) {
+        <section class="related-section">
+          <h2>أصناف أخرى من قسم {{ category()?.name }}</h2>
+          <div class="related-grid">
+            @for (rel of relatedItems(); track rel.id) {
+              <app-product-card [item]="rel" />
+            }
+          </div>
+        </section>
+      }
+    } @else {
+      <div class="not-found royal-card">
+        <h2>الصنف غير موجود</h2>
+        <p>عذراً، لم يتم العثور على الصنف المطلوب.</p>
+        <a routerLink="/menu" class="btn-gold">العودة إلى المنيو</a>
+      </div>
+    }
+  </div>
+</section>

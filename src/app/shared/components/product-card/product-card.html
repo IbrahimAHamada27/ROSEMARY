@@ -1,0 +1,59 @@
+<article class="product-card royal-card">
+  <a [routerLink]="['/menu', item().id]" class="card-media" [class.logo-fallback]="isDefaultLogo()">
+    <img [src]="itemImage()" [alt]="item().name" loading="lazy" />
+    @if (item().badge) {
+      <span class="item-badge">{{ item().badge }}</span>
+    }
+  </a>
+
+  <div class="card-content">
+    <div class="card-top">
+      <span class="cat-tag">{{ categoryName() }}</span>
+    </div>
+
+    <div class="card-body">
+      <h3 class="item-name">
+        <a [routerLink]="['/menu', item().id]">{{ item().name }}</a>
+      </h3>
+
+      @if (item().description) {
+        <p class="item-desc">{{ item().description }}</p>
+      } @else if (item().priceNote) {
+        <p class="item-desc">{{ item().priceNote }}</p>
+      }
+
+      @if (item().variants && item().variants!.length > 0) {
+        <div class="variants-row" role="group" aria-label="اختر الحجم أو الوزن">
+          @for (variant of item().variants; track variant.label; let i = $index) {
+            <button
+              type="button"
+              class="variant-pill"
+              [class.active]="selectedVariantIndex() === i"
+              (click)="selectVariant(i)"
+            >
+              {{ variant.label }}
+            </button>
+          }
+        </div>
+      }
+
+      @if (item().options && item().options!.length > 0) {
+        <div class="options-hint">
+          الاختيارات: {{ item().options!.join(' • ') }}
+        </div>
+      }
+    </div>
+
+    <div class="card-footer">
+      <div class="price-box">
+        <span class="price-val font-numbers">{{ activePrice() }}</span>
+        <span class="price-cur">ج.م</span>
+        @if (item().priceNote && !item().variants?.length) {
+          <span class="price-unit">/ {{ item().priceNote }}</span>
+        }
+      </div>
+
+      <button type="button" class="details-btn" (click)="openDetails()">التفاصيل</button>
+    </div>
+  </div>
+</article>

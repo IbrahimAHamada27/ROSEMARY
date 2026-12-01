@@ -1,0 +1,60 @@
+<section class="about-page">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-kicker">Our Story</span>
+      <h1 class="section-title">عن مطعم ROSEMARY</h1>
+      <p class="section-subtitle">{{ info.tagline }} — مطبخ مصري أصيل يجمع بين جودة المكونات ونكهة البيوت.</p>
+      <app-ornament-divider />
+    </header>
+
+    <div class="about-hero-card royal-card">
+      <div class="about-emblem">
+        <img
+          src="images/brand/logo-on-cream.png"
+          alt="شعار ROSEMARY الرسمي"
+          width="320"
+          height="320"
+        />
+      </div>
+      <div class="about-copy">
+        <h2>أصالة المطبخ المصري بروح عصرية</h2>
+        <p>
+          نقدّم في <strong>ROSEMARY</strong> تجربة متكاملة للمطبخ المصري الأصيل والمشويات، حيث نجمع بين
+          الأطباق البيتية المحضرة يومياً بعناية وبين المشويات على الفحم والصواني والطواجن والمحاشي.
+        </p>
+        <p>
+          انطلاقاً من فرعينا في <strong>شيراتون</strong> و<strong>مدينة العبور</strong>، نوفر خدمات
+          <strong>Delivery &amp; Takeaway</strong> بسرعة ودقة عالية لتصل أطباقنا ساخنة وطازجة إلى مائدتك.
+        </p>
+      </div>
+    </div>
+
+    <div class="story-grid">
+      <article class="royal-card story-card">
+        <h2>قسم Ready to Cook والتسويات</h2>
+        <p>
+          لنوفر وقتك دون التنازل عن الجودة، نوفر منيو <strong>Ready to Cook</strong> الذي يضم دجاجاً ولحوماً متبلة،
+          سمبوسك وسبرنج رول وكبيبة سوري بالدستة، ومحاشي ملفوفة جاهزة على التسوية في منزلك.
+        </p>
+        <p>
+          كما نقدم خدمة <strong>التسويات</strong> للولائم والعزومات (ربع خروف، ديك رومي، بطة، عرق لحمة باردة).
+        </p>
+      </article>
+
+      <article class="royal-card story-card packaging-card">
+        <img src="images/brand/delivery-bag.png" alt="تغليف ROSEMARY للطلبات" loading="lazy" />
+      </article>
+    </div>
+
+    <section class="catering-section">
+      <span class="section-kicker dark-kicker">Catering &amp; Charity</span>
+      <h2 class="font-display-ar">خدمات الشركات والمناسبات والإطعام الخيري</h2>
+      <p>{{ info.cateringNote }}</p>
+      <p class="charity-note">{{ info.charityNote }}</p>
+      <div class="cta-row">
+        <a routerLink="/menu" class="btn-terracotta">استكشف المنيو</a>
+        <a routerLink="/contact" class="btn-cream-outline">تواصل لطلبات الشركات</a>
+      </div>
+    </section>
+  </div>
+</section>

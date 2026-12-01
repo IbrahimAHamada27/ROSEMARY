@@ -1,0 +1,239 @@
+:root {
+  /* Official ROSEMARY Brand Color Palette */
+  --brand-terracotta: #b95229;
+  --brand-terracotta-hover: #9e431f;
+  --brand-olive: #50501f;
+  --brand-olive-deep: #3d3d16;
+  --brand-olive-gold: #887b2c;
+  --brand-cream: #faf2db;
+
+  /* Semantic Surface & Text Tokens */
+  --bg-page: var(--brand-cream);
+  --bg-surface: #fdf9ee;
+  --bg-warm: #f2e6c8;
+  --bg-dark: var(--brand-olive);
+  --bg-dark-deep: var(--brand-olive-deep);
+
+  --text-main: var(--brand-olive);
+  --text-secondary: #5e5c2c;
+  --text-muted: #726d3c;
+  --text-on-dark: var(--brand-cream);
+  --text-on-dark-muted: #e8dec0;
+
+  --border-subtle: rgba(80, 80, 31, 0.16);
+  --border-strong: rgba(136, 123, 44, 0.45);
+
+  /* Typography System */
+  --font-arabic-body: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-arabic-display: 'Amiri', 'Aref Ruqaa', serif;
+  --font-english-serif: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+  --font-numbers: 'Montserrat', 'Cairo', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-soft: 0 4px 16px rgba(80, 80, 31, 0.06);
+  --shadow-card: 0 8px 24px rgba(80, 80, 31, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-arabic-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-terracotta);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.font-display-ar {
+  font-family: var(--font-arabic-display);
+}
+
+.font-display-en {
+  font-family: var(--font-english-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.font-numbers {
+  font-family: var(--font-numbers);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Card */
+.royal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.royal-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Brand Buttons (>= 44px touch targets) */
+.btn-terracotta,
+.btn-gold,
+.btn-outline-olive,
+.btn-outline-gold,
+.btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.72rem 1.55rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.3;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-terracotta,
+.btn-gold,
+.btn-crimson {
+  border: 1px solid var(--brand-terracotta);
+  background: var(--brand-terracotta);
+  color: var(--brand-cream);
+}
+
+.btn-terracotta:hover,
+.btn-gold:hover,
+.btn-crimson:hover {
+  background: var(--brand-terracotta-hover);
+  border-color: var(--brand-terracotta-hover);
+}
+
+.btn-outline-olive,
+.btn-outline-gold {
+  border: 1px solid var(--brand-olive);
+  background: transparent;
+  color: var(--brand-olive);
+  font-weight: 600;
+}
+
+.btn-outline-olive:hover,
+.btn-outline-gold:hover {
+  background: var(--brand-olive);
+  color: var(--brand-cream);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-english-serif);
+  font-size: 0.84rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand-terracotta);
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.section-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-arabic-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  line-height: 1.25;
+  color: var(--brand-olive);
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-olive-gold);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-olive);
+}

@@ -1,0 +1,88 @@
+<section class="branches-page">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-kicker">Branches &amp; Delivery</span>
+      <h1 class="section-title">فروع Rosemary Kitchen</h1>
+      <p class="section-subtitle">
+        نستقبلكم يومياً بخدمات <strong>Delivery</strong> و<strong>Takeaway</strong> في فرع شيراتون وفرع مدينة العبور.
+      </p>
+      <app-ornament-divider />
+    </header>
+
+    <div class="branches-cards">
+      @for (branch of branches; track branch.id) {
+        <article class="branch-box royal-card">
+          <div class="box-top">
+            <div>
+              <span class="font-display-en en-tag">{{ branch.nameEn }}</span>
+              <h2>{{ branch.name }}</h2>
+            </div>
+            <span class="badge-srv">Delivery • Takeaway</span>
+          </div>
+
+          <p class="highlight">{{ branch.highlight }}</p>
+
+          <div class="details-list">
+            <div class="detail-item">
+              <span class="lbl">العنوان:</span>
+              <span>{{ branch.address }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="lbl">الخدمات المتاحة:</span>
+              <span>{{ branch.services.join(' – ') }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="lbl">رقم الهاتف:</span>
+              <a [href]="'tel:' + branch.phone" class="font-numbers phone-val">{{ branch.phone }}</a>
+            </div>
+            @if (branch.coordinates) {
+              <div class="detail-item">
+                <span class="lbl">الإحداثيات:</span>
+                <span class="font-numbers coords">{{ branch.coordinates.lat }}, {{ branch.coordinates.lng }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="box-actions">
+            <a [href]="'tel:' + branch.phone" class="btn-outline-gold">
+              اتصال مباشر (<span class="font-numbers">{{ branch.phone }}</span>)
+            </a>
+            <a [href]="getWhatsApp(branch)" target="_blank" rel="noopener noreferrer" class="btn-gold">
+              طلب عبر واتساب
+            </a>
+            <a [href]="branch.mapsUrl" target="_blank" rel="noopener noreferrer" class="btn-crimson">
+              فتح في Google Maps ↗
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Interactive Google Map for Obour Branch -->
+    <section class="map-section royal-card">
+      <div class="map-header">
+        <div>
+          <span class="section-kicker">Google Maps</span>
+          <h3>موقع فرع العبور على الخريطة</h3>
+          <p>مدينة العبور، الحي السادس، بجوار جامع التيسير، 11828</p>
+        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=30.245955661612,31.473456043575"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline-gold"
+        >
+          الاتجاهات عبر خرائط جوجل ↗
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe
+          [src]="obourMapEmbedUrl"
+          title="موقع فرع العبور - Rosemary Kitchen"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+  </div>
+</section>

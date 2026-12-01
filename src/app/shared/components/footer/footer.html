@@ -1,0 +1,97 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Brand with Official Logo on Dark Olive -->
+    <div class="footer-brand">
+      <div class="brand-heading">
+        <img
+          src="images/brand/logo-on-olive.png"
+          alt="شعار مطعم ROSEMARY"
+          class="footer-logo"
+        />
+      </div>
+      <p class="tagline">{{ info.tagline }} — مطبخ مصري أصيل يجمع بين جودة الخامات والضيافة الدافئة.</p>
+      <div class="services-pills">
+        @for (srv of info.services; track srv) {
+          <span class="service-pill">{{ srv }}</span>
+        }
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a routerLink="/">الرئيسية</a></li>
+        <li><a routerLink="/menu">المنيو</a></li>
+        <li><a routerLink="/menu" [queryParams]="{ section: 'ready-to-cook' }">منيو جاهز للطهي</a></li>
+        <li><a routerLink="/about">عن روزماري</a></li>
+        <li><a routerLink="/branches">الفروع والمواقع</a></li>
+        <li><a routerLink="/contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+
+    <!-- Branches -->
+    <div class="footer-col">
+      <h4>فروعنا والتواصل</h4>
+      <div class="branch-list">
+        @for (branch of info.branches; track branch.id) {
+          <div class="branch-mini">
+            <div class="branch-name">{{ branch.name }}</div>
+            <div class="branch-addr">{{ branch.address }}</div>
+            <a [href]="'tel:' + branch.phone" class="branch-phone font-numbers">{{ branch.phone }}</a>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Socials -->
+    <div class="footer-col">
+      <h4>تابعونا على</h4>
+      <p class="social-desc">صفحاتنا الرسمية على منصات التواصل:</p>
+      <div class="social-links">
+        @for (social of info.socials; track social.id) {
+          <a
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card"
+            [attr.aria-label]="social.name"
+          >
+            <span class="social-icon">
+              @switch (social.id) {
+                @case ('instagram') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                }
+                @case ('tiktok') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                  </svg>
+                }
+                @case ('facebook') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                }
+              }
+            </span>
+            <span class="social-meta">
+              <strong>{{ social.name }}</strong>
+              <small>{{ social.handle }}</small>
+            </span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container bottom-inner">
+      <span>© {{ currentYear }} ROSEMARY — جميع الحقوق محفوظة</span>
+      <span class="delivery-tag">Delivery &amp; Takeaway • فرع شيراتون • فرع العبور</span>
+    </div>
+  </div>
+</footer>

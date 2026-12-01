@@ -1,0 +1,229 @@
+<!-- Editorial Hero Section -->
+<section class="hero">
+  <div class="container hero-grid animate-fade-up">
+    <div class="hero-copy">
+      <span class="section-kicker">ROSEMARY — Authentic Egyptian Kitchen</span>
+      <h1 class="hero-title font-display-ar">
+        لقمة ترد الرُّوح،<br />
+        بطعم زمان ونكهة روزماري
+      </h1>
+
+      <p class="hero-subtitle">
+        في <strong>ROSEMARY</strong> نقدم أشهى المشويات على الفحم، الصواني البيتية، المحاشي،
+        الوجبات المتكاملة، ومنيو جاهز للطهي، محضرة يومياً بخامات منتقاة في فرعي شيراتون والعبور.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/menu" class="btn-terracotta">تصفح المنيو ←</a>
+        <a routerLink="/branches" class="btn-outline-olive">اعرف فروعنا</a>
+      </div>
+
+      <a routerLink="/menu" [queryParams]="{ section: 'ready-to-cook' }" class="hero-sub-link">
+        تصفح منيو جاهز للطهي (Ready to Cook) ←
+      </a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-main">
+        <img
+          src="images/brand/storefront.png"
+          alt="واجهة مطعم ROSEMARY"
+          width="600"
+          height="420"
+        />
+      </div>
+      <div class="hero-photo-inset">
+        <img
+          src="images/brand/table-setting.png"
+          alt="مائدة مطعم ROSEMARY"
+          width="260"
+          height="180"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Story Section (Engraved Chef Illustration + Heritage) -->
+<section class="section story-section">
+  <div class="container story-grid">
+    <div class="story-illustration">
+      <img
+        src="images/brand/emblem-chefs.png"
+        alt="شعار روزماري التوضيحي وإكليل الروزماري"
+        width="440"
+        height="370"
+      />
+    </div>
+
+    <div class="story-content">
+      <span class="section-kicker">Our Story</span>
+      <h2 class="section-title">بين أصالة المطبخ المصري والضيافة المعاصرة</h2>
+      <p class="story-lead">
+        انطلقت هوية <strong>ROSEMARY</strong> لتعبر عن دفء المطبخ المصري البيتي بأسلوب أنيق يجمع بين
+        الحرفية في التحضير وجودة المكونات في كل طبق.
+      </p>
+
+      <div class="story-pillars">
+        <div class="pillar-item">
+          <span class="pillar-num font-numbers">01</span>
+          <div>
+            <h3>أكل بيتي ومشويات على الفحم</h3>
+            <p>مشويات، صواني فرن، محاشي، فتة، ومسمط محضر يومياً بنكهة مصرية أصيلة.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num font-numbers">02</span>
+          <div>
+            <h3>منيو جاهز للطهي (Ready to Cook)</h3>
+            <p>دجاج ولحوم متبلة، مقبلات بالدستة، ومحاشي ملفوفة جاهزة على التسوية في منزلك.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num font-numbers">03</span>
+          <div>
+            <h3>كاترينج ووجبات إطعام خيري</h3>
+            <p>وجبات متكاملة للشركات والمناسبات ووجبات الإطعام الخيري بأسعار مميزة للكميات.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Categories -->
+<section class="section categories-showcase">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">Menu Categories</span>
+      <h2 class="section-title">أقسام المنيو</h2>
+      <p class="section-subtitle">تشكيلة متنوعة من المشويات والطواجن والأطباق البيتية والوجبات الجاهزة للطهي</p>
+    </div>
+
+    <div class="cat-grid">
+      @for (cat of highlightCategories; track cat.id) {
+        <a
+          routerLink="/menu"
+          [queryParams]="{ section: cat.section, category: cat.id }"
+          class="cat-card royal-card"
+        >
+          <div class="cat-content">
+            <h3>{{ cat.title }}</h3>
+            <p>{{ cat.sub }}</p>
+          </div>
+          <span class="cat-arrow" aria-hidden="true">←</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Featured Signature Dishes -->
+<section class="section featured-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">Selected Dishes</span>
+      <h2 class="section-title">أصناف مختارة من المنيو</h2>
+      <p class="section-subtitle">مختارات من مطبخ روزماري بالأسعار الرسمية</p>
+    </div>
+
+    <div class="products-grid">
+      @for (item of featuredItems; track item.id) {
+        <app-product-card [item]="item" />
+      }
+    </div>
+
+    <div class="center-cta">
+      <a routerLink="/menu" class="btn-terracotta">عرض المنيو الكامل</a>
+    </div>
+  </div>
+</section>
+
+<!-- Editorial Brand Gallery -->
+<section class="section gallery-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">Brand Experience</span>
+      <h2 class="section-title">تفاصيل الضيافة والتغليف في ROSEMARY</h2>
+      <p class="section-subtitle">عناية بكل تفصيلة من المطبخ وحتى وصول الطلب إلى مائدتك</p>
+    </div>
+
+    <div class="gallery-grid">
+      @for (photo of galleryPhotos; track photo.src) {
+        <figure class="gallery-item royal-card">
+          <img [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+          <figcaption>{{ photo.caption }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Catering & Charity Banner (Dark Olive Section) -->
+<section class="catering-banner">
+  <div class="container banner-inner">
+    <div class="banner-text">
+      <span class="section-kicker dark-kicker">Catering &amp; Corporate</span>
+      <h2 class="font-display-ar">كاترينج الشركات والمناسبات والإطعام الخيري</h2>
+      <p>{{ info.cateringNote }}</p>
+      <p class="charity-highlight">{{ info.charityNote }}</p>
+    </div>
+    <div class="banner-actions">
+      <a [href]="getWhatsAppUrl('obour')" target="_blank" rel="noopener noreferrer" class="btn-terracotta">
+        تواصل للكميات عبر واتساب
+      </a>
+      <a routerLink="/contact" class="btn-cream-outline">طلب عرض أسعار</a>
+    </div>
+  </div>
+</section>
+
+<!-- Branches Section -->
+<section class="section branches-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">Our Locations</span>
+      <h2 class="section-title">فروعنا في خدمتك</h2>
+      <p class="section-subtitle">اطلب دليفري أو استلم من أقرب فرع عبر الاتصال المباشر أو الواتساب</p>
+    </div>
+
+    <div class="branches-grid">
+      @for (branch of info.branches; track branch.id) {
+        <article class="branch-card royal-card">
+          <div class="branch-head">
+            <div>
+              <span class="branch-en font-display-en">{{ branch.nameEn }}</span>
+              <h3>{{ branch.name }}</h3>
+            </div>
+            <span class="service-tag">Delivery &amp; Takeaway</span>
+          </div>
+
+          <p class="branch-desc">{{ branch.highlight }}</p>
+
+          <div class="branch-info-list">
+            <div><strong>العنوان:</strong> {{ branch.address }}</div>
+            <div><strong>الخدمات:</strong> {{ branch.services.join(' • ') }}</div>
+            <div>
+              <strong>الهاتف:</strong>
+              <a [href]="'tel:' + branch.phone" class="font-numbers phone-link">{{ branch.phone }}</a>
+            </div>
+          </div>
+
+          <div class="branch-actions">
+            <a [href]="'tel:' + branch.phone" class="btn-outline-olive">اتصال مباشر</a>
+            <a
+              [href]="getWhatsAppUrl(branch.id)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-terracotta"
+            >
+              طلب واتساب
+            </a>
+            <a [href]="branch.mapsUrl" target="_blank" rel="noopener noreferrer" class="maps-link">
+              الموقع على الخريطة ↗
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

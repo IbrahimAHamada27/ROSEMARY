@@ -1,0 +1,102 @@
+<section class="menu-page">
+  <div class="container">
+    <header class="menu-hero">
+      <span class="section-kicker">Rosemary Kitchen Menu</span>
+      <h1 class="section-title">قائمة الطعام الكاملة</h1>
+      <p class="section-subtitle">
+        تصفح جميع الأصناف بالأسعار الحقيقية — اختر الحجم أو الوزن وأضف طلبك لإرساله مباشرة عبر واتساب.
+      </p>
+
+      <!-- Section Switcher (Main Menu vs Ready to Cook) -->
+      <div class="section-switcher" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeSection() === 'main'"
+          (click)="setSection('main')"
+        >
+          المنيو الرئيسي (المطعم)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeSection() === 'ready-to-cook'"
+          (click)="setSection('ready-to-cook')"
+        >
+          منيو جاهز للطهي (Ready to Cook)
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar">
+        <input
+          type="search"
+          aria-label="ابحث في المنيو"
+          placeholder="ابحث عن صنف (مثال: كفتة، ورق عنب، بشاميل، ممبار...)"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+        <span class="count-chip font-numbers">{{ totalVisibleItems() }} صنف</span>
+      </div>
+    </header>
+
+    <!-- Category Filter Pills -->
+    <div class="category-tabs" role="navigation" aria-label="تصنيفات المنيو">
+      <button
+        type="button"
+        class="cat-pill"
+        [class.active]="activeCategoryId() === 'all'"
+        (click)="selectCategory('all')"
+      >
+        الكل
+      </button>
+      @for (cat of categories(); track cat.id) {
+        <button
+          type="button"
+          class="cat-pill"
+          [class.active]="activeCategoryId() === cat.id"
+          (click)="selectCategory(cat.id)"
+        >
+          <span>{{ cat.name }}</span>
+          <small class="font-numbers">({{ getCategoryCount(cat.id) }})</small>
+        </button>
+      }
+    </div>
+
+    <!-- Menu Groups -->
+    @if (filteredGroups().length === 0) {
+      <div class="empty-results royal-card">
+        <h3>لم يتم العثور على أصناف مطابقة للبحث</h3>
+        <p>جرّب البحث بكلمة أخرى أو تصفح كل الأقسام.</p>
+        <button type="button" class="btn-outline-gold" (click)="searchQuery.set(''); selectCategory('all')">
+          إظهار كل الأصناف
+        </button>
+      </div>
+    } @else {
+      <div class="groups-stack">
+        @for (group of filteredGroups(); track group.category.id) {
+          <section class="category-block" [id]="group.category.id">
+            <div class="category-header">
+              <div>
+                <span class="cat-en font-display-en">{{ group.category.nameEn }}</span>
+                <h2>{{ group.category.name }}</h2>
+                @if (group.category.description) {
+                  <p class="cat-desc">{{ group.category.description }}</p>
+                }
+              </div>
+              @if (group.category.note) {
+                <div class="cat-note">{{ group.category.note }}</div>
+              }
+            </div>
+
+            <div class="items-grid">
+              @for (item of group.items; track item.id) {
+                <app-product-card [item]="item" />
+              }
+            </div>
+          </section>
+        }
+      </div>
+    }
+  </div>
+</section>

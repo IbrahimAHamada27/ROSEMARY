@@ -1,0 +1,127 @@
+<section class="contact-page">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-kicker">Get in Touch</span>
+      <h1 class="section-title">تواصل مع Rosemary Kitchen</h1>
+      <p class="section-subtitle">
+        للطلبات السريعة، حجوزات الكاترينج، وجبات الشركات والإطعام الخيري، تواصل مباشرة مع الفرع الأقرب إليك.
+      </p>
+      <app-ornament-divider />
+    </header>
+
+    <div class="contact-grid">
+      <!-- Inquiry Form -->
+      <form class="royal-card contact-form" (ngSubmit)="submitInquiry()">
+        <h2>أرسل رسالتك عبر واتساب</h2>
+        <p class="form-sub">سيتم توجيه رسالتك مباشرة إلى واتساب الفرع المختار للرد الفوري.</p>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name">الاسم</label>
+            <input
+              id="c-name"
+              type="text"
+              placeholder="اكتب اسمك"
+              [ngModel]="name()"
+              (ngModelChange)="name.set($event)"
+              name="name"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="c-phone">رقم الموبايل</label>
+            <input
+              id="c-phone"
+              type="tel"
+              placeholder="01xxxxxxxxx"
+              [ngModel]="phone()"
+              (ngModelChange)="phone.set($event)"
+              name="phone"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="c-branch">اختر الفرع</label>
+            <select
+              id="c-branch"
+              [ngModel]="selectedBranchId()"
+              (ngModelChange)="selectedBranchId.set($event)"
+              name="branch"
+            >
+              @for (b of branches; track b.id) {
+                <option [value]="b.id">{{ b.name }} ({{ b.phone }})</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-type">نوع الطلب / الاستفسار</label>
+            <select
+              id="c-type"
+              [ngModel]="inquiryType()"
+              (ngModelChange)="inquiryType.set($event)"
+              name="type"
+            >
+              <option value="طلب وجبة / دليفري">طلب وجبة / دليفري</option>
+              <option value="منيو جاهز للطهي (Ready to Cook)">منيو جاهز للطهي (Ready to Cook)</option>
+              <option value="كاترينج شركات / أفراح ومناسبات">كاترينج شركات / أفراح ومناسبات</option>
+              <option value="وجبات إطعام خيري">وجبات إطعام خيري</option>
+              <option value="استفسار عام">استفسار عام</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-msg">تفاصيل الرسالة</label>
+          <textarea
+            id="c-msg"
+            rows="4"
+            placeholder="اكتب تفاصيل طلبك أو استفسارك..."
+            [ngModel]="message()"
+            (ngModelChange)="message.set($event)"
+            name="message"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold">إرسال عبر واتساب الآن</button>
+
+        @if (submitted()) {
+          <div class="success-msg">تم تجهيز الرسالة وفتح واتساب الفرع للتواصل المباشر.</div>
+        }
+      </form>
+
+      <!-- Direct Contact & Socials -->
+      <div class="contact-side">
+        @for (branch of branches; track branch.id) {
+          <div class="royal-card side-card">
+            <h3>{{ branch.name }}</h3>
+            <p>{{ branch.address }}</p>
+            <div class="side-links">
+              <a [href]="'tel:' + branch.phone" class="btn-outline-gold">
+                اتصال: <span class="font-numbers">{{ branch.phone }}</span>
+              </a>
+              <a [href]="branch.mapsUrl" target="_blank" rel="noopener noreferrer" class="map-a">
+                الموقع على الخريطة ↗
+              </a>
+            </div>
+          </div>
+        }
+
+        <div class="royal-card side-card">
+          <h3>حسابات التواصل الاجتماعي</h3>
+          <div class="socials-stack">
+            @for (s of socials; track s.id) {
+              <a [href]="s.url" target="_blank" rel="noopener noreferrer" class="social-row">
+                <strong>{{ s.name }}</strong>
+                <span>{{ s.handle }} ↗</span>
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
