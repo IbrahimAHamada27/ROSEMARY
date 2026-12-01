@@ -16,10 +16,14 @@
 
   .footer-logo {
     width: 100%;
-    max-width: 240px;
+    max-width: 170px;
     height: auto;
     object-fit: contain;
     display: block;
+    border-radius: var(--radius-md);
+    padding: 0.45rem;
+    background: var(--brand-cream);
+    border: 1px solid rgba(250, 242, 219, 0.25);
   }
 }
 
