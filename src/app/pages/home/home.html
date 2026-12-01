@@ -150,10 +150,8 @@
       <p class="charity-highlight">{{ info.charityNote }}</p>
     </div>
     <div class="banner-actions">
-      <a [href]="getWhatsAppUrl('obour')" target="_blank" rel="noopener noreferrer" class="btn-terracotta">
-        تواصل للكميات عبر واتساب
-      </a>
-      <a routerLink="/contact" class="btn-cream-outline">طلب عرض أسعار</a>
+      <a routerLink="/contact" class="btn-terracotta">تواصل لطلبات الشركات</a>
+      <a routerLink="/branches" class="btn-cream-outline">فروعنا وأرقام التواصل</a>
     </div>
   </div>
 </section>
@@ -190,10 +188,7 @@
         </div>
 
         <div class="branch-actions">
-          <a [href]="'tel:' + branch.phone" class="btn-outline-olive">اتصال مباشر</a>
-          <a [href]="getWhatsAppUrl(branch.id)" target="_blank" rel="noopener noreferrer" class="btn-terracotta">
-            طلب واتساب
-          </a>
+          <a [href]="'tel:' + branch.phone" class="btn-terracotta">اتصال مباشر</a>
           <a [href]="branch.mapsUrl" target="_blank" rel="noopener noreferrer" class="maps-link">
             الموقع على الخريطة ↗
           </a>

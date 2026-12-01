@@ -86,23 +86,7 @@
       </div>
 
       <div class="modal-footer">
-        <a
-          [href]="getWhatsAppOrderUrl('obour')"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-gold full-btn"
-        >
-          طلب عبر واتساب (فرع العبور)
-        </a>
-        <a
-          [href]="getWhatsAppOrderUrl('sheraton')"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline-gold full-btn"
-        >
-          طلب عبر واتساب (فرع شيراتون)
-        </a>
-        <a [routerLink]="['/menu', product.id]" (click)="close()" class="detail-link">
+        <a [routerLink]="['/menu', product.id]" (click)="close()" class="btn-terracotta full-btn">
           عرض صفحة الصنف كاملة
         </a>
       </div>
