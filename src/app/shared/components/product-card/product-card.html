@@ -46,10 +46,14 @@
 
     <div class="card-footer">
       <div class="price-box">
-        <span class="price-val font-numbers">{{ activePrice() }}</span>
-        <span class="price-cur">ج.م</span>
-        @if (item().priceNote && !item().variants?.length) {
-          <span class="price-unit">/ {{ item().priceNote }}</span>
+        @if (activePrice() > 0) {
+          <span class="price-val font-numbers">{{ activePrice() }}</span>
+          <span class="price-cur">ج.م</span>
+          @if (item().priceNote && !item().variants?.length) {
+            <span class="price-unit">/ {{ item().priceNote }}</span>
+          }
+        } @else {
+          <span class="price-unit">{{ item().priceNote || 'حسب الطلب' }}</span>
         }
       </div>
 

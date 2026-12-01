@@ -19,10 +19,10 @@ export class HomeComponent {
   readonly featuredItems = this.menuService.featuredItems().slice(0, 8);
   readonly highlightCategories = [
     { id: 'grills', title: 'مشويات روزماري', sub: 'كفتة حاتي • طرب • شيش طاووق • تكا', section: 'main' },
-    { id: 'meals', title: 'وجبات متكاملة', sub: 'مع 2 من الأصناف الجانبية من اختيارك', section: 'main' },
-    { id: 'trays', title: 'صواني الفرن', sub: 'بشاميل • نجرسكو • رقاق • جراتان', section: 'main' },
-    { id: 'mahashi', title: 'محاشي وطلبات عائلية', sub: 'ورق عنب بالكوارع والفلتو والعكاوي', section: 'main' },
-    { id: 'fattah', title: 'فتة روزماري', sub: 'فتة كوارع • فتة لحمة • فتة شاورما', section: 'main' },
+    { id: 'meals', title: 'وجبات روزماري', sub: 'مع 2 من الأصناف الجانبية من اختيارك', section: 'main' },
+    { id: 'trays', title: 'صواني روزماري', sub: 'بشاميل • نجرسكو • رقاق • جراتان', section: 'main' },
+    { id: 'tagines', title: 'طواجن روزماري', sub: 'ورق عنب بالفلتو والكوارع والعكاوي والموزة', section: 'main' },
+    { id: 'fattah', title: 'فتة روزماري', sub: 'فتة كوارع • فتة لحمة • فتة روزماري', section: 'main' },
     { id: 'rtc-chicken', title: 'منيو جاهز للطهي', sub: 'فراخ • لحوم فروزن • محاشي • تسويات', section: 'ready-to-cook' },
   ];
 
