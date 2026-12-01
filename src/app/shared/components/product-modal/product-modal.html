@@ -46,10 +46,23 @@
 
         @if (product.options && product.options.length > 0) {
           <div class="option-group">
-            <label class="group-label">الاختيارات المتاحة:</label>
+            <label class="group-label">
+              @if (product.categoryId === 'meals') {
+                اختر 2 من الأصناف الجانبية:
+              } @else {
+                اختر النوع / الإضافة:
+              }
+            </label>
             <div class="chips-grid">
               @for (opt of product.options; track opt) {
-                <span class="choice-tag">{{ opt }}</span>
+                <button
+                  type="button"
+                  class="choice-chip"
+                  [class.active]="selectedOptions().includes(opt)"
+                  (click)="toggleOption(opt)"
+                >
+                  {{ opt }}
+                </button>
               }
             </div>
           </div>

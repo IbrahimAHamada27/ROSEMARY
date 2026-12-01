@@ -17,6 +17,7 @@ export class ProductCardComponent {
 
   readonly item = input.required<MenuItem>();
   readonly selectedVariantIndex = signal(0);
+  readonly selectedOptionIndex = signal(0);
 
   readonly categoryName = computed(() => {
     return this.menuService.getCategoryById(this.item().categoryId)?.name ?? '';

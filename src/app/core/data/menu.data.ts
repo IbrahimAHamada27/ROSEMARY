@@ -293,7 +293,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'meal-eighth-kofta',
     categoryId: 'meals',
     sectionType: 'main',
-    name: 'وجبة 1/8 كفتة',
+    name: 'وجبة كفتة',
     price: 140,
     options: MEAL_SIDE_OPTIONS,
     description: 'تقدم مع 2 من أصناف جانبية من اختيارك.',
@@ -569,13 +569,13 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 
   // ==================== مسمط روزماري (Masmat) ====================
-  { id: 'masmat-mombar', categoryId: 'masmat', sectionType: 'main', name: 'نص ممبار', price: 250, isFeatured: true },
-  { id: 'masmat-kaware', categoryId: 'masmat', sectionType: 'main', name: 'طلب كوارع', price: 395 },
-  { id: 'masmat-kersha', categoryId: 'masmat', sectionType: 'main', name: 'طلب كرشة فرد', price: 150 },
-  { id: 'masmat-fasha', categoryId: 'masmat', sectionType: 'main', name: 'طلب فشة فرد', price: 160 },
-  { id: 'masmat-head-meat', categoryId: 'masmat', sectionType: 'main', name: 'طلب لحمة راس فرد', price: 195 },
-  { id: 'masmat-tongue', categoryId: 'masmat', sectionType: 'main', name: 'طلب لسان فرد', price: 235 },
-  { id: 'masmat-mix', categoryId: 'masmat', sectionType: 'main', name: 'طلب مشكل مسمط فرد', price: 280 },
+  { id: 'masmat-mombar', categoryId: 'masmat', sectionType: 'main', name: 'ممبار', price: 250, isFeatured: true },
+  { id: 'masmat-kaware', categoryId: 'masmat', sectionType: 'main', name: 'كوارع', price: 395 },
+  { id: 'masmat-kersha', categoryId: 'masmat', sectionType: 'main', name: 'كرشة', price: 150 },
+  { id: 'masmat-fasha', categoryId: 'masmat', sectionType: 'main', name: 'فشة', price: 160 },
+  { id: 'masmat-head-meat', categoryId: 'masmat', sectionType: 'main', name: 'لحمة راس', price: 195 },
+  { id: 'masmat-tongue', categoryId: 'masmat', sectionType: 'main', name: 'لسان', price: 235 },
+  { id: 'masmat-mix', categoryId: 'masmat', sectionType: 'main', name: 'مشكل مسمط', price: 280 },
 
   // ==================== باستا روزماري (Pasta) ====================
   { id: 'pasta-red', categoryId: 'pasta', sectionType: 'main', name: 'باستا ريد صوص', price: 85 },

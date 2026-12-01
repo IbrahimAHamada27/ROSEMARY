@@ -38,8 +38,17 @@
       }
 
       @if (item().options && item().options!.length > 0) {
-        <div class="options-hint">
-          الاختيارات: {{ item().options!.join(' • ') }}
+        <div class="variants-row" role="group" aria-label="اختر النوع">
+          @for (opt of item().options; track opt; let i = $index) {
+            <button
+              type="button"
+              class="variant-pill"
+              [class.active]="selectedOptionIndex() === i"
+              (click)="selectedOptionIndex.set(i)"
+            >
+              {{ opt }}
+            </button>
+          }
         </div>
       }
     </div>

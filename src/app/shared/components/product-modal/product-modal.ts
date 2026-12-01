@@ -20,6 +20,7 @@ export class ProductModalComponent {
   readonly item = this.productView.activeProductModal;
   readonly branches = this.branchService.getBranches();
   readonly selectedVariant = signal<PriceVariant | undefined>(undefined);
+  readonly selectedOptions = signal<string[]>([]);
 
   readonly category = computed(() => {
     const current = this.item();
@@ -44,8 +45,21 @@ export class ProductModalComponent {
       const current = this.item();
       if (current) {
         this.selectedVariant.set(current.variants?.[0]);
+        this.selectedOptions.set(current.options?.length ? [current.options[0]] : []);
       }
     });
+  }
+
+  toggleOption(opt: string): void {
+    if (this.item()?.categoryId === 'meals') {
+      this.selectedOptions.update((prev) => {
+        if (prev.includes(opt)) return prev.filter((o) => o !== opt);
+        if (prev.length >= 2) return [prev[1], opt];
+        return [...prev, opt];
+      });
+    } else {
+      this.selectedOptions.set([opt]);
+    }
   }
 
   getWhatsAppOrderUrl(branchId: 'sheraton' | 'obour' | 'obour-hayat'): string {
@@ -54,7 +68,10 @@ export class ProductModalComponent {
     if (!current) return this.branchService.getDirectWhatsAppUrl(branch);
 
     const variantText = this.selectedVariant() ? ` (${this.selectedVariant()!.label})` : '';
-    const msg = `مرحباً مطعم ROSEMARY (${branch.name})، أرغب في طلب: ${current.name}${variantText} (${this.displayPrice()} ج.م)`;
+    const optsText = this.selectedOptions().length
+      ? ` - الاختيار: ${this.selectedOptions().join('، ')}`
+      : '';
+    const msg = `مرحباً مطعم ROSEMARY (${branch.name})، أرغب في طلب: ${current.name}${variantText}${optsText} (${this.displayPrice()} ج.م)`;
     return this.branchService.getDirectWhatsAppUrl(branch, msg);
   }
 
