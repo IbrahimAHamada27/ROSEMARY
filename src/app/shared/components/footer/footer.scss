@@ -197,8 +197,88 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .site-footer {
+    padding-top: 2.75rem;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .footer-brand {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-heading {
+    margin-bottom: 0.85rem;
+
+    .footer-logo {
+      max-width: 140px;
+      margin-inline: auto;
+    }
+  }
+
+  .tagline {
+    max-width: 320px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .services-pills {
+    justify-content: center;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 0.85rem;
+    font-size: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(250, 242, 219, 0.14);
+  }
+
+  .footer-col ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .branch-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .social-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .social-card {
+    min-height: 48px;
+  }
+
+  .footer-bottom {
+    padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .bottom-inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
   }
 }
