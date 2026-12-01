@@ -25,20 +25,10 @@
 
     <div class="hero-visual">
       <div class="hero-photo-main">
-        <img
-          src="images/brand/storefront.png"
-          alt="واجهة مطعم ROSEMARY"
-          width="600"
-          height="420"
-        />
+        <img src="images/brand/storefront.png" alt="واجهة مطعم ROSEMARY" width="600" height="420" />
       </div>
       <div class="hero-photo-inset">
-        <img
-          src="images/brand/table-setting.png"
-          alt="مائدة مطعم ROSEMARY"
-          width="260"
-          height="180"
-        />
+        <img src="images/brand/table-setting.png" alt="مائدة مطعم ROSEMARY" width="260" height="180" />
       </div>
     </div>
   </div>
@@ -49,10 +39,8 @@
   <div class="container story-grid">
     <div class="story-illustration">
       <img
-        src="images/brand/emblem-chefs.png"
-        alt="شعار روزماري التوضيحي وإكليل الروزماري"
-        width="440"
-        height="370"
+        src="images/brand/primary-emblem.jpg"
+        alt="شعار روزماري الأساسي"
       />
     </div>
 
@@ -102,17 +90,13 @@
 
     <div class="cat-grid">
       @for (cat of highlightCategories; track cat.id) {
-        <a
-          routerLink="/menu"
-          [queryParams]="{ section: cat.section, category: cat.id }"
-          class="cat-card royal-card"
-        >
-          <div class="cat-content">
-            <h3>{{ cat.title }}</h3>
-            <p>{{ cat.sub }}</p>
-          </div>
-          <span class="cat-arrow" aria-hidden="true">←</span>
-        </a>
+      <a routerLink="/menu" [queryParams]="{ section: cat.section, category: cat.id }" class="cat-card royal-card">
+        <div class="cat-content">
+          <h3>{{ cat.title }}</h3>
+          <p>{{ cat.sub }}</p>
+        </div>
+        <span class="cat-arrow" aria-hidden="true">←</span>
+      </a>
       }
     </div>
   </div>
@@ -129,7 +113,7 @@
 
     <div class="products-grid">
       @for (item of featuredItems; track item.id) {
-        <app-product-card [item]="item" />
+      <app-product-card [item]="item" />
       }
     </div>
 
@@ -150,10 +134,10 @@
 
     <div class="gallery-grid">
       @for (photo of galleryPhotos; track photo.src) {
-        <figure class="gallery-item royal-card">
-          <img [src]="photo.src" [alt]="photo.alt" loading="lazy" />
-          <figcaption>{{ photo.caption }}</figcaption>
-        </figure>
+      <figure class="gallery-item royal-card">
+        <img [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+        <figcaption>{{ photo.caption }}</figcaption>
+      </figure>
       }
     </div>
   </div>
@@ -188,41 +172,36 @@
 
     <div class="branches-grid">
       @for (branch of info.branches; track branch.id) {
-        <article class="branch-card royal-card">
-          <div class="branch-head">
-            <div>
-              <span class="branch-en font-display-en">{{ branch.nameEn }}</span>
-              <h3>{{ branch.name }}</h3>
-            </div>
-            <span class="service-tag">Delivery &amp; Takeaway</span>
+      <article class="branch-card royal-card">
+        <div class="branch-head">
+          <div>
+            <span class="branch-en font-display-en">{{ branch.nameEn }}</span>
+            <h3>{{ branch.name }}</h3>
           </div>
+          <span class="service-tag">Delivery &amp; Takeaway</span>
+        </div>
 
-          <p class="branch-desc">{{ branch.highlight }}</p>
+        <p class="branch-desc">{{ branch.highlight }}</p>
 
-          <div class="branch-info-list">
-            <div><strong>العنوان:</strong> {{ branch.address }}</div>
-            <div><strong>الخدمات:</strong> {{ branch.services.join(' • ') }}</div>
-            <div>
-              <strong>الهاتف:</strong>
-              <a [href]="'tel:' + branch.phone" class="font-numbers phone-link">{{ branch.phone }}</a>
-            </div>
+        <div class="branch-info-list">
+          <div><strong>العنوان:</strong> {{ branch.address }}</div>
+          <div><strong>الخدمات:</strong> {{ branch.services.join(' • ') }}</div>
+          <div>
+            <strong>الهاتف:</strong>
+            <a [href]="'tel:' + branch.phone" class="font-numbers phone-link">{{ branch.phone }}</a>
           </div>
+        </div>
 
-          <div class="branch-actions">
-            <a [href]="'tel:' + branch.phone" class="btn-outline-olive">اتصال مباشر</a>
-            <a
-              [href]="getWhatsAppUrl(branch.id)"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-terracotta"
-            >
-              طلب واتساب
-            </a>
-            <a [href]="branch.mapsUrl" target="_blank" rel="noopener noreferrer" class="maps-link">
-              الموقع على الخريطة ↗
-            </a>
-          </div>
-        </article>
+        <div class="branch-actions">
+          <a [href]="'tel:' + branch.phone" class="btn-outline-olive">اتصال مباشر</a>
+          <a [href]="getWhatsAppUrl(branch.id)" target="_blank" rel="noopener noreferrer" class="btn-terracotta">
+            طلب واتساب
+          </a>
+          <a [href]="branch.mapsUrl" target="_blank" rel="noopener noreferrer" class="maps-link">
+            الموقع على الخريطة ↗
+          </a>
+        </div>
+      </article>
       }
     </div>
   </div>

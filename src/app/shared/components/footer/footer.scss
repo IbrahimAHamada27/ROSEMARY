@@ -12,13 +12,13 @@
 }
 
 .brand-heading {
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 
   .footer-logo {
     width: 100%;
     max-width: 240px;
     height: auto;
-    border-radius: var(--radius-sm);
+    object-fit: contain;
     display: block;
   }
 }

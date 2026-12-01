@@ -9,7 +9,7 @@ import { MenuCategory, MenuItem, MenuSectionType } from '../models/menu.model';
  */
 @Injectable({ providedIn: 'root' })
 export class MenuService {
-  static readonly DEFAULT_PRODUCT_IMAGE = 'images/brand/logo-on-cream.png';
+  static readonly DEFAULT_PRODUCT_IMAGE = 'images/brand/full-logo-cream.jpg';
 
   private readonly categoriesSignal = signal<MenuCategory[]>(MENU_CATEGORIES);
   private readonly itemsSignal = signal<MenuItem[]>(MENU_ITEMS);

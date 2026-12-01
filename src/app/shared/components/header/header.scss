@@ -25,11 +25,21 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 0.55rem;
   min-height: 44px;
+  flex-shrink: 0;
+}
+
+.brand-emblem {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
 }
 
 .brand-wordmark {
-  height: 50px;
+  height: 36px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -173,7 +183,7 @@
   box-shadow: var(--shadow-card);
   animation: fadeInUp 0.2s ease both;
 
-  > a {
+  >a {
     display: flex;
     align-items: center;
     min-height: 46px;
@@ -213,14 +223,23 @@
 @media (max-width: 640px) {
   .header-inner {
     height: 64px;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.4rem;
+  }
+
+  .brand-emblem {
+    height: 38px;
   }
 
   .brand-wordmark {
-    height: 40px;
+    height: 28px;
   }
 
   .header-cta {
-    padding: 0.45rem 0.9rem;
-    font-size: 0.84rem;
+    padding: 0.42rem 0.8rem;
+    font-size: 0.82rem;
   }
 }
