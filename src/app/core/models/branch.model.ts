@@ -1,5 +1,5 @@
 export interface Branch {
-  id: 'sheraton' | 'obour';
+  id: 'sheraton' | 'obour' | 'obour-hayat';
   name: string;
   nameEn: string;
   phone: string;

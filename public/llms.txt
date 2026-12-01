@@ -1,0 +1,41 @@
+# ROSEMARY — مطعم روزماري
+
+> Authentic Egyptian home-style restaurant, charcoal grills, tagines, stuffed vegetables (mahashi), oven trays, and Ready-to-Cook menu serving El Obour City & Sheraton, Cairo, Egypt.
+> مطعم روزماري (ROSEMARY) — مطعم أكل بيتي مصري أصيل، مشويات على الفحم، طواجن، محاشي، صواني، ومنيو جاهز للطهي في مدينة العبور وشيراتون.
+
+## Website
+- Official URL: https://www.rosemaryeg.com/
+- Menu: https://www.rosemaryeg.com/menu
+- Branches: https://www.rosemaryeg.com/branches
+- About: https://www.rosemaryeg.com/about
+- Contact: https://www.rosemaryeg.com/contact
+
+## Branches & Contact (3 Branches)
+1. **فرع شيراتون (Sheraton Branch)**
+   - Phone / WhatsApp: 01019338661 (+201019338661)
+   - Services: Delivery, Takeaway
+2. **فرع العبور — جامع التيسير (El Obour Branch - Al Tayseer)**
+   - Address: مدينة العبور، الحي السادس، بجوار جامع التيسير، 11828
+   - Coordinates: 30.245955661612, 31.473456043575
+   - Phone / WhatsApp: 01116022063 (+201116022063)
+   - Services: Delivery, Takeaway
+3. **فرع العبور — مول الحياة تاون (El Obour - Al Hayat Town Mall)**
+   - Address: مدينة العبور، الحي السادس، مول الحياة تاون
+   - Phone / WhatsApp: 01116022063 (+201116022063)
+   - Services: Delivery, Takeaway
+
+## Specialties & Menu Categories
+- مشويات روزماري (Rosemary Grills)
+- وجبات روزماري (Signature Meals)
+- طواجن روزماري (Rosemary Tagines: ورق عنب فلتو، كوارع، عكاوي، لحمة راس، موزة)
+- صواني روزماري (Oven Trays: بشاميل، نجرسكو، لازانيا، جراتان، مسقعة، رقاق)
+- فتة روزماري (Fattah)
+- محاشي روزماري (Mahashi)
+- مسمط روزماري (El-Masmat)
+- خضار مطبوخ، فراخ، لحوم، باستا، ساندوتشات، مقبلات، سلطات، شوربة
+- منيو جاهز للطهي (Ready to Cook) وخدمات التسويات والكاترينج والإطعام الخيري
+
+## Social Media
+- Instagram: https://www.instagram.com/rosemary.ur.own.kitchen
+- TikTok: https://tiktok.com/@rosemary_kitchen_
+- Facebook: https://web.facebook.com/Rosemary.Elobour/

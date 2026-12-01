@@ -12,7 +12,7 @@ export class BranchService {
     return RESTAURANT_INFO.branches;
   }
 
-  getBranchById(id: 'sheraton' | 'obour'): Branch | undefined {
+  getBranchById(id: 'sheraton' | 'obour' | 'obour-hayat'): Branch | undefined {
     return RESTAURANT_INFO.branches.find((b) => b.id === id);
   }
 

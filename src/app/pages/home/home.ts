@@ -33,7 +33,7 @@ export class HomeComponent {
     { src: 'images/brand/wrap-sandwich.png', alt: 'ورق التغليف المطبوع بشعار روزماري', caption: 'ورق التغليف المطبوع' },
   ];
 
-  getWhatsAppUrl(branchId: 'sheraton' | 'obour'): string {
+  getWhatsAppUrl(branchId: 'sheraton' | 'obour' | 'obour-hayat'): string {
     const branch = this.branchService.getBranchById(branchId)!;
     return this.branchService.getDirectWhatsAppUrl(branch);
   }

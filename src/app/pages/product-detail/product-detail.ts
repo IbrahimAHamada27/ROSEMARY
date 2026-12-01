@@ -57,7 +57,7 @@ export class ProductDetailComponent {
     });
   }
 
-  getDirectWhatsApp(branchId: 'sheraton' | 'obour'): string {
+  getDirectWhatsApp(branchId: 'sheraton' | 'obour' | 'obour-hayat'): string {
     const current = this.item();
     const branch = this.branchService.getBranchById(branchId)!;
     if (!current) return this.branchService.getDirectWhatsAppUrl(branch);
