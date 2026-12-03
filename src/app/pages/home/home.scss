@@ -170,7 +170,8 @@
 
   h3 {
     margin: 0 0 0.25rem;
-    font-size: 1.06rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.3rem;
     color: var(--brand-olive);
   }
 
@@ -262,7 +263,8 @@
 
   figcaption {
     padding: 0.8rem 1rem;
-    font-size: 0.9rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--brand-olive);
     border-top: 1px solid var(--border-subtle);
@@ -362,7 +364,8 @@
 
   h3 {
     margin: 0.15rem 0 0;
-    font-size: 1.45rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.6rem;
     color: var(--brand-olive);
   }
 
@@ -486,7 +489,7 @@
 
   .gallery-item figcaption {
     padding: 0.65rem 0.75rem;
-    font-size: 0.8rem;
+    font-size: 1rem;
   }
 
   .banner-actions {

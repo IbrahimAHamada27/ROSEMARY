@@ -28,7 +28,8 @@
     background: transparent;
     color: var(--brand-olive);
     font-weight: 700;
-    font-size: 0.94rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.15rem;
     transition: background-color 0.2s ease, color 0.2s ease;
 
     &.active {
@@ -203,7 +204,7 @@
 
     button {
       padding: 0.6rem 0.5rem;
-      font-size: 0.82rem;
+      font-size: 1rem;
     }
   }
 
