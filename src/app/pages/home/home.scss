@@ -81,6 +81,17 @@
   border: 3px solid var(--bg-page);
   box-shadow: var(--shadow-card);
 
+  .hero-inset-link {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      transform: scale(1.03);
+    }
+  }
+
   img {
     width: 100%;
     height: auto;

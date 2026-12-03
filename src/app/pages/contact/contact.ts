@@ -27,7 +27,7 @@ export class ContactComponent {
   submitInquiry(): void {
     const branch = this.branchService.getBranchById(this.selectedBranchId())!;
     const text = [
-      `مرحباً مطعم ROSEMARY (${branch.name})`,
+      `مرحباً مطعم روزماري (${branch.name})`,
       `الاسم: ${this.name() || 'عميل'}`,
       `الهاتف: ${this.phone() || 'غير محدد'}`,
       `نوع الاستفسار: ${this.inquiryType()}`,

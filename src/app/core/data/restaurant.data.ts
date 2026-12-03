@@ -5,7 +5,7 @@ export const RESTAURANT_INFO: RestaurantInfo = {
   nameAr: 'مطعم روزماري',
   tagline: 'طعم زمان بنكهة روزماري',
   taglineEn: 'Taste of Heritage with a Rosemary Touch',
-  services: ['Dine-in (صالة)', 'Delivery', 'Takeaway'],
+  services: ['صالة', 'توصيل', 'استلام من الفرع'],
   cateringNote:
     'نوفر وجبات متكاملة للمصانع والشركات بمعايير عالية من الجودة والنظافة والتزام في المواعيد وتنوع في المنيو، كما نقدم خدمات كاترينج للأفراح والمناسبات بإدارة احترافية وطعم مميز.',
   charityNote:
@@ -17,9 +17,9 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       nameEn: 'Sheraton Branch',
       phone: '01019338661',
       whatsappInternational: '201019338661',
-      address: 'شيراتون — متاح صالة (Dine-in) وتوصيل واستلام',
+      address: 'شيراتون — متاح صالة وتوصيل واستلام',
       district: 'شيراتون',
-      services: ['Dine-in (صالة)', 'Delivery', 'Takeaway'],
+      services: ['صالة', 'توصيل', 'استلام من الفرع'],
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sheraton+Cairo+Egypt',
       highlight: 'يخدم منطقة شيراتون بصالة استقبال للضيوف وخدمات التوصيل والاستلام.',
     },
@@ -31,7 +31,7 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       whatsappInternational: '201116022063',
       address: 'مدينة العبور، الحي السادس، بجوار جامع التيسير، 11828',
       district: 'الحي السادس - العبور',
-      services: ['Delivery', 'Takeaway'],
+      services: ['توصيل', 'استلام من الفرع'],
       coordinates: {
         lat: 30.245955661612,
         lng: 31.473456043575,
@@ -47,7 +47,7 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       whatsappInternational: '201116022063',
       address: 'مدينة العبور، الحي السادس، مول الحياة تاون',
       district: 'الحي السادس - مول الحياة تاون',
-      services: ['Dine-in (صالة)', 'Delivery', 'Takeaway'],
+      services: ['صالة', 'توصيل', 'استلام من الفرع'],
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Al+Hayat+Town+Mall+El+Obour+City+Egypt',
       highlight: 'فرعنا الجديد في مول الحياة تاون بالحي السادس — مدينة العبور بصالة استقبال وخدمات التوصيل والاستلام.',
     },
@@ -55,19 +55,19 @@ export const RESTAURANT_INFO: RestaurantInfo = {
   socials: [
     {
       id: 'instagram',
-      name: 'Instagram',
+      name: 'انستجرام',
       handle: '@rosemary.ur.own.kitchen',
       url: 'https://www.instagram.com/rosemary.ur.own.kitchen',
     },
     {
       id: 'tiktok',
-      name: 'TikTok',
+      name: 'تيك توك',
       handle: '@rosemary_kitchen_',
       url: 'https://tiktok.com/@rosemary_kitchen_',
     },
     {
       id: 'facebook',
-      name: 'Facebook',
+      name: 'فيسبوك',
       handle: 'Rosemary.Elobour',
       url: 'https://web.facebook.com/Rosemary.Elobour/',
     },
