@@ -21,7 +21,7 @@ export class BranchService {
   }
 
   getDirectWhatsAppUrl(branch: Branch, message?: string): string {
-    const text = message ?? `مرحباً مطعم ROSEMARY (${branch.name})، أود الاستفسار عن المنيو والطلب.`;
+    const text = message ?? `مرحباً مطعم روزماري (${branch.name})، أود الاستفسار عن المنيو والطلب.`;
     return `https://wa.me/${branch.whatsappInternational}?text=${encodeURIComponent(text)}`;
   }
 }

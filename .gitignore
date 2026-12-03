@@ -45,3 +45,8 @@ Thumbs.db
 
 # Raw local source folder (organized assets are in public/images/brand)
 /صور/
+
+# Office files and temp lock files
+*.xlsx
+*.xls
+~$*

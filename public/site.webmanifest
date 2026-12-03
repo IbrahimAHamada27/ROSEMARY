@@ -1,6 +1,6 @@
 {
-  "name": "ROSEMARY — روزماري",
-  "short_name": "ROSEMARY",
+  "name": "مطعم روزماري",
+  "short_name": "روزماري",
   "description": "مطعم ROSEMARY — روزماري. مطبخ مصري أصيل، مشويات، صواني، محاشي، وجبات، ومنيو جاهز للطهي.",
   "start_url": "/",
   "display": "standalone",
@@ -25,7 +25,8 @@
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

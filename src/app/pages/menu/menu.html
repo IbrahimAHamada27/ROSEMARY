@@ -1,7 +1,7 @@
 <section class="menu-page">
   <div class="container">
     <header class="menu-hero">
-      <span class="section-kicker">ROSEMARY Menu</span>
+      <span class="section-kicker">منيو روزماري</span>
       <h1 class="section-title">قائمة الطعام الكاملة</h1>
       <p class="section-subtitle">
         تصفح جميع الأصناف بالأسعار الحقيقية — اختر الحجم أو الوزن وأضف طلبك لإرساله مباشرة عبر واتساب.
@@ -23,7 +23,7 @@
           [class.active]="activeSection() === 'ready-to-cook'"
           (click)="setSection('ready-to-cook')"
         >
-          منيو جاهز للطهي (Ready to Cook)
+          منيو جاهز للطهي
         </button>
       </div>
 
@@ -78,7 +78,6 @@
           <section class="category-block" [id]="group.category.id">
             <div class="category-header">
               <div>
-                <span class="cat-en font-display-en">{{ group.category.nameEn }}</span>
                 <h2>{{ group.category.name }}</h2>
                 @if (group.category.description) {
                   <p class="cat-desc">{{ group.category.description }}</p>

@@ -80,7 +80,7 @@ export class ProductDetailComponent {
     const optsText = this.selectedOptions().length
       ? ` - الاختيار: ${this.selectedOptions().join('، ')}`
       : '';
-    const msg = `مرحباً مطعم ROSEMARY (${branch.name})، أرغب في طلب: ${current.name}${variantText}${optsText} (${this.displayPrice()} ج.م)`;
+    const msg = `مرحباً مطعم روزماري (${branch.name})، أرغب في طلب: ${current.name}${variantText}${optsText} (${this.displayPrice()} ج.م)`;
     return this.branchService.getDirectWhatsAppUrl(branch, msg);
   }
 }

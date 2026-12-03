@@ -81,6 +81,17 @@
   border: 3px solid var(--bg-page);
   box-shadow: var(--shadow-card);
 
+  .hero-inset-link {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      transform: scale(1.03);
+    }
+  }
+
   img {
     width: 100%;
     height: auto;
@@ -159,7 +170,8 @@
 
   h3 {
     margin: 0 0 0.25rem;
-    font-size: 1.06rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.3rem;
     color: var(--brand-olive);
   }
 
@@ -193,8 +205,10 @@
 
   h3 {
     margin: 0 0 0.3rem;
+    font-family: var(--font-arabic-display);
+    font-weight: 700;
     color: var(--brand-olive);
-    font-size: 1.1rem;
+    font-size: 1.45rem;
   }
 
   p {
@@ -249,7 +263,8 @@
 
   figcaption {
     padding: 0.8rem 1rem;
-    font-size: 0.9rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--brand-olive);
     border-top: 1px solid var(--border-subtle);
@@ -349,7 +364,8 @@
 
   h3 {
     margin: 0.15rem 0 0;
-    font-size: 1.45rem;
+    font-family: var(--font-arabic-display);
+    font-size: 1.6rem;
     color: var(--brand-olive);
   }
 
@@ -473,7 +489,7 @@
 
   .gallery-item figcaption {
     padding: 0.65rem 0.75rem;
-    font-size: 0.8rem;
+    font-size: 1rem;
   }
 
   .banner-actions {
