@@ -25,7 +25,7 @@
 
   /* Typography System */
   --font-arabic-body: 'Cairo', system-ui, -apple-system, sans-serif;
-  --font-arabic-display: 'Amiri', 'Aref Ruqaa', serif;
+  --font-arabic-display: 'Aref Ruqaa', 'Amiri', serif;
   --font-english-serif: 'Cormorant Garamond', 'Amiri', Georgia, serif;
   --font-numbers: 'Montserrat', 'Cairo', sans-serif;
 
@@ -84,6 +84,7 @@ button {
 
 .font-display-ar {
   font-family: var(--font-arabic-display);
+  font-weight: 700;
 }
 
 .font-display-en {
@@ -180,6 +181,7 @@ button {
 .section-title {
   margin: 0 0 0.65rem;
   font-family: var(--font-arabic-display);
+  font-weight: 700;
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   line-height: 1.25;
   color: var(--brand-olive);
