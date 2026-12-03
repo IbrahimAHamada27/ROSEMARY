@@ -59,8 +59,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Background texture: hand-drawn rosemary sprigs + light paper grain.
-   Sits above section backgrounds at very low opacity and never blocks clicks. */
+/* Background effect: soft warm color washes in the brand tones (terracotta + olive)
+   drifting down the page. Sits above section backgrounds, very low strength,
+   and never blocks clicks. */
 body {
   position: relative;
 }
@@ -71,27 +72,19 @@ body::before {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background-image: url('/images/pattern-rosemary.svg');
-  background-size: 400px 400px;
-  opacity: 0.07;
   mix-blend-mode: multiply;
-}
-
-body::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.31 0 0 0 0 0.31 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  opacity: 0.16;
-  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(ellipse 38% 16% at 0% 16%, rgba(185, 82, 41, 0.16), transparent 70%),
+    radial-gradient(ellipse 34% 16% at 100% 40%, rgba(136, 123, 44, 0.16), transparent 70%),
+    radial-gradient(ellipse 30% 15% at 6% 62%, rgba(80, 80, 31, 0.12), transparent 70%),
+    radial-gradient(ellipse 36% 15% at 96% 82%, rgba(185, 82, 41, 0.13), transparent 70%);
+  background-size: 100% 1800px;
+  background-repeat: repeat-y;
 }
 
 @media (max-width: 640px) {
   body::before {
-    background-size: 300px 300px;
+    background-size: 100% 1400px;
   }
 }
 
