@@ -27,10 +27,10 @@ export class HomeComponent {
   ];
 
   readonly galleryPhotos = [
-    { src: 'images/brand/table-setting.png', alt: 'تجهيز المائدة بشعار روزماري', caption: 'ضيافة روزماري' },
-    { src: 'images/brand/delivery-bag.png', alt: 'حقيبة التوصيل الورقية بشعار روزماري', caption: 'حقائب التوصيل (Delivery & Takeaway)' },
-    { src: 'images/brand/packaging-box.png', alt: 'عبوة التغليف بلون التيراكوتا', caption: 'عبوات تحفظ الحرارة' },
-    { src: 'images/brand/wrap-sandwich.png', alt: 'ورق التغليف المطبوع بشعار روزماري', caption: 'ورق التغليف المطبوع' },
+    { src: 'images/brand/table-setting.webp', alt: 'تجهيز المائدة بشعار روزماري', caption: 'ضيافة روزماري' },
+    { src: 'images/brand/delivery-bag.webp', alt: 'حقيبة التوصيل الورقية بشعار روزماري', caption: 'حقائب التوصيل والاستلام' },
+    { src: 'images/brand/packaging-box.webp', alt: 'عبوة التغليف بلون التيراكوتا', caption: 'عبوات تحفظ الحرارة' },
+    { src: 'images/brand/wrap-sandwich.webp', alt: 'ورق التغليف المطبوع بشعار روزماري', caption: 'ورق التغليف المطبوع' },
   ];
 
   getWhatsAppUrl(branchId: 'sheraton' | 'obour' | 'obour-hayat'): string {

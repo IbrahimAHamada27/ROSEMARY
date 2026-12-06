@@ -1,10 +1,10 @@
 <section class="branches-page">
   <div class="container">
     <header class="section-header">
-      <span class="section-kicker">Branches &amp; Delivery</span>
-      <h1 class="section-title">فروع مطعم ROSEMARY</h1>
+      <span class="section-kicker">الفروع والتوصيل</span>
+      <h1 class="section-title">فروع مطعم روزماري</h1>
       <p class="section-subtitle">
-        نستقبلكم يومياً بخدمات <strong>Delivery</strong> و<strong>Takeaway</strong> في فرع شيراتون وفرع مدينة العبور.
+        نستقبلكم يومياً بخدمات <strong>التوصيل</strong> و<strong>الاستلام من الفرع</strong> في فرع شيراتون وفرع مدينة العبور.
       </p>
       <app-ornament-divider />
     </header>
@@ -14,10 +14,9 @@
         <article class="branch-box royal-card">
           <div class="box-top">
             <div>
-              <span class="font-display-en en-tag">{{ branch.nameEn }}</span>
               <h2>{{ branch.name }}</h2>
             </div>
-            <span class="badge-srv">Delivery • Takeaway</span>
+            <span class="badge-srv">توصيل • استلام</span>
           </div>
 
           <p class="highlight">{{ branch.highlight }}</p>
@@ -59,7 +58,7 @@
     <section class="map-section royal-card">
       <div class="map-header">
         <div>
-          <span class="section-kicker">Google Maps</span>
+          <span class="section-kicker">خرائط جوجل</span>
           <h3>موقع فرع العبور على الخريطة</h3>
           <p>مدينة العبور، الحي السادس، بجوار جامع التيسير، 11828</p>
         </div>
@@ -75,7 +74,7 @@
       <div class="map-frame">
         <iframe
           [src]="obourMapEmbedUrl"
-          title="موقع فرع العبور - مطعم ROSEMARY"
+          title="موقع فرع العبور - مطعم روزماري"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
