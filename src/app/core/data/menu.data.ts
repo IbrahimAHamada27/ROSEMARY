@@ -534,7 +534,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'meat-onion', categoryId: 'meat', sectionType: 'main', name: 'لحمة بالبصل', price: 395 },
   { id: 'meat-fried-quarter', categoryId: 'meat', sectionType: 'main', name: 'ربع لحمة محمرة', price: 295 },
   { id: 'meat-dawood-half', categoryId: 'meat', sectionType: 'main', name: 'كفتة داود باشا', price: 325 },
-  { id: 'meat-rice-kofta-fried', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز محمر', price: 335, image: 'images/menu/كفتة أرز محمر.jpg' },
+  { id: 'meat-rice-kofta-fried', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز محمر', price: 335 },
   { id: 'meat-rice-kofta-sauce', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز بالصلصة', price: 380, image: 'images/menu/كفتة أرز بالصلصة.jpg' },
   { id: 'meat-piccata', categoryId: 'meat', sectionType: 'main', name: 'بيكاتا مشروم لحمة', price: 430, image: 'images/menu/بيكاتا مشروم لحمة.jpg' },
   { id: 'meat-steak', categoryId: 'meat', sectionType: 'main', name: 'استيك', price: 425 },
@@ -1384,7 +1384,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // ==================== READY TO COOK: لحوم فروزن ====================
   { id: 'rtc-meat-hati', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة حاتي', price: 300, badge: 'فروزن' },
   { id: 'rtc-meat-dawood', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة داوود باشا', price: 275, image: 'images/menu/كفتة داود باشا فروزن.jpg', badge: 'فروزن' },
-  { id: 'rtc-meat-rice-kofta', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة أرز فروزن', price: 290, badge: 'فروزن' },
+  { id: 'rtc-meat-rice-kofta', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة أرز فروزن', price: 290, image: 'images/menu/كفتة أرز فروزن.jpg', badge: 'فروزن' },
   { id: 'rtc-meat-boftik', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو بفتيك فروزن', price: 360, badge: 'فروزن' },
   { id: 'rtc-meat-kebab-halla', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كباب حله فروزن', price: 390, badge: 'فروزن' },
   { id: 'rtc-meat-onion', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو لحمة بالبصل', price: 390, badge: 'فروزن' },
