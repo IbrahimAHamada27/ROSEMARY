@@ -338,6 +338,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sectionType: 'main',
     name: 'بطاطس محشية لحمة مفرومة',
     price: 155,
+    image: 'images/menu/بطاطس محشية لحمة مفرومة.jpg',
   },
   { id: 'app-cannelloni-chicken', categoryId: 'appetizers', sectionType: 'main', name: 'كانيلوني فراخ', price: 195 },
   { id: 'app-cannelloni-meat', categoryId: 'appetizers', sectionType: 'main', name: 'كانيلوني لحم', price: 205 },
@@ -469,7 +470,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // ==================== خضار مطبوخ (Cooked Veggies) ====================
   { id: 'veg-green-beans', categoryId: 'cooked-veggies', sectionType: 'main', name: 'فاصوليا خضراء', price: 80, priceNote: 'الطلب 350 جم' },
   { id: 'veg-white-beans', categoryId: 'cooked-veggies', sectionType: 'main', name: 'فاصوليا بيضاء', price: 80, priceNote: 'الطلب 350 جم' },
-  { id: 'veg-peas', categoryId: 'cooked-veggies', sectionType: 'main', name: 'بسلة و جزر', price: 80, priceNote: 'الطلب 350 جم' },
+  { id: 'veg-peas', categoryId: 'cooked-veggies', sectionType: 'main', name: 'بسلة و جزر', price: 80, priceNote: 'الطلب 350 جم', image: 'images/menu/بسلة و جزر.jpg' },
   { id: 'veg-black-eyed-peas', categoryId: 'cooked-veggies', sectionType: 'main', name: 'لوبيا', price: 80, priceNote: 'الطلب 350 جم', image: 'images/menu/لوبيا.jpg' },
   { id: 'veg-spinach', categoryId: 'cooked-veggies', sectionType: 'main', name: 'سبانخ', price: 80, priceNote: 'الطلب 350 جم' },
   { id: 'veg-potato', categoryId: 'cooked-veggies', sectionType: 'main', name: 'بطاطس', price: 80, priceNote: 'الطلب 350 جم' },
@@ -531,7 +532,7 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==================== لحوم روزماري (Meat) ====================
   { id: 'meat-kebab-halla', categoryId: 'meat', sectionType: 'main', name: 'كباب حلة', price: 430 },
-  { id: 'meat-onion', categoryId: 'meat', sectionType: 'main', name: 'لحمة بالبصل', price: 395 },
+  { id: 'meat-onion', categoryId: 'meat', sectionType: 'main', name: 'لحمة بالبصل', price: 395, image: 'images/menu/لحمة بالبصل.jpg' },
   { id: 'meat-fried-quarter', categoryId: 'meat', sectionType: 'main', name: 'ربع لحمة محمرة', price: 295 },
   { id: 'meat-dawood-half', categoryId: 'meat', sectionType: 'main', name: 'كفتة داود باشا', price: 325 },
   { id: 'meat-rice-kofta-fried', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز محمر', price: 335 },
@@ -810,7 +811,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 
   // ==================== معجنات (Pastries) ====================
-  { id: 'pastry-roqaq-cheese', categoryId: 'pastries', sectionType: 'main', name: 'رقاق ميكس جبن', price: 375 },
+  { id: 'pastry-roqaq-cheese', categoryId: 'pastries', sectionType: 'main', name: 'رقاق ميكس جبن', price: 375, image: 'images/menu/رقاق ميكس جبن.jpg' },
   { id: 'pastry-roqaq-meat', categoryId: 'pastries', sectionType: 'main', name: 'رقاق لحم مفروم', price: 385, image: 'images/menu/رقاق لحم مفروم.jpg' },
   { id: 'pastry-gollash-cheese', categoryId: 'pastries', sectionType: 'main', name: 'جلاش ميكس جبن', price: 375, image: 'images/menu/جلاش ميكس جبن.jpg' },
   { id: 'pastry-gollash-meat', categoryId: 'pastries', sectionType: 'main', name: 'جلاش لحم مفروم', price: 385, image: 'images/menu/جلاش لحم مفروم.jpg' },
