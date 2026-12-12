@@ -263,34 +263,35 @@ const SWEET_FETEER_ADDONS = [
 
 export const MENU_ITEMS: MenuItem[] = [
   // ==================== الشوربة (Soups) ====================
-  { id: 'soup-orzo', categoryId: 'soups', sectionType: 'main', name: 'شوربة لسان عصفور', price: 55 },
+  { id: 'soup-orzo', categoryId: 'soups', sectionType: 'main', name: 'شوربة لسان عصفور', price: 55, image: 'images/menu/شوربة لسان عصفور.jpg' },
   { id: 'soup-kaware-plain', categoryId: 'soups', sectionType: 'main', name: 'شوربة كوارع سادة', price: 55 },
   { id: 'soup-vermicelli-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة شعيرية بالخضار', price: 65 },
-  { id: 'soup-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة خضار', price: 55 },
-  { id: 'soup-lentil', categoryId: 'soups', sectionType: 'main', name: 'شوربة عدس', price: 75 },
+  { id: 'soup-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة خضار', price: 55, image: 'images/menu/شوربة خضار.jpg' },
+  { id: 'soup-lentil', categoryId: 'soups', sectionType: 'main', name: 'شوربة عدس', price: 75, image: 'images/menu/شوربة عدس.jpg' },
   {
     id: 'soup-cream-chicken',
     categoryId: 'soups',
     sectionType: 'main',
     name: 'شوربة كريمة بالفراخ والمشروم',
     price: 125,
+    image: 'images/menu/شوربة كريمة بالفراخ والمشروم.jpg',
     isFeatured: true,
   },
-  { id: 'soup-kaware-boneless', categoryId: 'soups', sectionType: 'main', name: 'شوربة كوارع مخلية', price: 205 },
+  { id: 'soup-kaware-boneless', categoryId: 'soups', sectionType: 'main', name: 'شوربة كوارع مخلية', price: 205, image: 'images/menu/شوربة كوارع مخلية.jpg' },
 
   // ==================== السلطات (Salads) ====================
-  { id: 'salad-pickles', categoryId: 'salads', sectionType: 'main', name: 'مخلل', price: 20 },
+  { id: 'salad-pickles', categoryId: 'salads', sectionType: 'main', name: 'مخلل', price: 20, image: 'images/menu/مخلل.jpg' },
   { id: 'salad-tahina', categoryId: 'salads', sectionType: 'main', name: 'طحينة', price: 45 },
-  { id: 'salad-baba-ghanoush', categoryId: 'salads', sectionType: 'main', name: 'بابا غنوج', price: 45 },
-  { id: 'salad-yogurt', categoryId: 'salads', sectionType: 'main', name: 'زبادي', price: 45 },
-  { id: 'salad-tabbouleh', categoryId: 'salads', sectionType: 'main', name: 'تبولة', price: 45 },
-  { id: 'salad-eggplant', categoryId: 'salads', sectionType: 'main', name: 'باذنجان مخلل', price: 35 },
-  { id: 'salad-lemon', categoryId: 'salads', sectionType: 'main', name: 'ليمون معصفر', price: 40 },
+  { id: 'salad-baba-ghanoush', categoryId: 'salads', sectionType: 'main', name: 'بابا غنوج', price: 45, image: 'images/menu/بابا غنوج.jpg' },
+  { id: 'salad-yogurt', categoryId: 'salads', sectionType: 'main', name: 'زبادي', price: 45, image: 'images/menu/زبادي.jpg' },
+  { id: 'salad-tabbouleh', categoryId: 'salads', sectionType: 'main', name: 'تبولة', price: 45, image: 'images/menu/تبولة.jpg' },
+  { id: 'salad-eggplant', categoryId: 'salads', sectionType: 'main', name: 'باذنجان مخلل', price: 35, image: 'images/menu/باذنجان مخلل.jpg' },
+  { id: 'salad-lemon', categoryId: 'salads', sectionType: 'main', name: 'ليمون معصفر', price: 40, image: 'images/menu/ليمون معصفر.jpg' },
   { id: 'salad-green', categoryId: 'salads', sectionType: 'main', name: 'سلطة خضراء', price: 50 },
-  { id: 'salad-coleslaw', categoryId: 'salads', sectionType: 'main', name: 'كولسلو', price: 55 },
-  { id: 'salad-fattoush', categoryId: 'salads', sectionType: 'main', name: 'فتوش', price: 105 },
+  { id: 'salad-coleslaw', categoryId: 'salads', sectionType: 'main', name: 'كولسلو', price: 55, image: 'images/menu/كولسلو.jpg' },
+  { id: 'salad-fattoush', categoryId: 'salads', sectionType: 'main', name: 'فتوش', price: 105, image: 'images/menu/فتوش.jpg' },
   { id: 'salad-tuna', categoryId: 'salads', sectionType: 'main', name: 'سلطة تونة', price: 195 },
-  { id: 'salad-caesar', categoryId: 'salads', sectionType: 'main', name: 'تشيكن سيزر', price: 175, isFeatured: true },
+  { id: 'salad-caesar', categoryId: 'salads', sectionType: 'main', name: 'تشيكن سيزر', price: 175, image: 'images/menu/تشيكن سيزر.jpg', isFeatured: true },
 
   // ==================== المقبلات (Appetizers) ====================
   {
@@ -299,6 +300,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sectionType: 'main',
     name: 'سمبوسك 5 قطع',
     price: 95,
+    image: 'images/menu/سمبوسك 5 قطع.jpg',
     options: ['جبنة', 'فراخ', 'لحمة'],
     description: 'اختر الحشوة المفضلة: جبنة أو فراخ أو لحمة.',
   },
@@ -308,6 +310,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sectionType: 'main',
     name: 'اسبرنج رول',
     price: 125,
+    image: 'images/menu/اسبرنج رول.jpg',
     options: ['فراخ', 'لحمة', 'خضار'],
   },
   {
@@ -316,6 +319,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sectionType: 'main',
     name: 'كروكيت',
     price: 135,
+    image: 'images/menu/كروكيت.jpg',
     options: ['لحمة', 'فراخ', 'مكس جبنة'],
   },
   { id: 'app-chicken-liver', categoryId: 'appetizers', sectionType: 'main', name: 'ربع كبدة فراخ', price: 135 },
@@ -326,8 +330,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'ربع كبدة فراخ دبس رمان',
     price: 145,
   },
-  { id: 'app-kibbeh', categoryId: 'appetizers', sectionType: 'main', name: 'كبيبة سوري (5 قطع)', price: 175, isFeatured: true },
-  { id: 'app-sujuk-pom', categoryId: 'appetizers', sectionType: 'main', name: 'سجق دبس رمان', price: 175 },
+  { id: 'app-kibbeh', categoryId: 'appetizers', sectionType: 'main', name: 'كبيبة سوري (5 قطع)', price: 175, image: 'images/menu/كبيبة سوري.jpg', isFeatured: true },
+  { id: 'app-sujuk-pom', categoryId: 'appetizers', sectionType: 'main', name: 'سجق دبس رمان', price: 175, image: 'images/menu/سجق دبس رمان.jpg' },
   {
     id: 'app-stuffed-potato',
     categoryId: 'appetizers',
@@ -466,12 +470,12 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'veg-green-beans', categoryId: 'cooked-veggies', sectionType: 'main', name: 'فاصوليا خضراء', price: 80, priceNote: 'الطلب 350 جم' },
   { id: 'veg-white-beans', categoryId: 'cooked-veggies', sectionType: 'main', name: 'فاصوليا بيضاء', price: 80, priceNote: 'الطلب 350 جم' },
   { id: 'veg-peas', categoryId: 'cooked-veggies', sectionType: 'main', name: 'بسلة و جزر', price: 80, priceNote: 'الطلب 350 جم' },
-  { id: 'veg-black-eyed-peas', categoryId: 'cooked-veggies', sectionType: 'main', name: 'لوبيا', price: 80, priceNote: 'الطلب 350 جم' },
+  { id: 'veg-black-eyed-peas', categoryId: 'cooked-veggies', sectionType: 'main', name: 'لوبيا', price: 80, priceNote: 'الطلب 350 جم', image: 'images/menu/لوبيا.jpg' },
   { id: 'veg-spinach', categoryId: 'cooked-veggies', sectionType: 'main', name: 'سبانخ', price: 80, priceNote: 'الطلب 350 جم' },
   { id: 'veg-potato', categoryId: 'cooked-veggies', sectionType: 'main', name: 'بطاطس', price: 80, priceNote: 'الطلب 350 جم' },
-  { id: 'veg-taro', categoryId: 'cooked-veggies', sectionType: 'main', name: 'قلقاس', price: 80, priceNote: 'الطلب 350 جم' },
+  { id: 'veg-taro', categoryId: 'cooked-veggies', sectionType: 'main', name: 'قلقاس', price: 80, priceNote: 'الطلب 350 جم', image: 'images/menu/قلقاس.jpg' },
   { id: 'veg-torly', categoryId: 'cooked-veggies', sectionType: 'main', name: 'تورلي', price: 80, priceNote: 'الطلب 350 جم' },
-  { id: 'veg-molokhia', categoryId: 'cooked-veggies', sectionType: 'main', name: 'ملوخية', price: 80, priceNote: 'الطلب 350 جم' },
+  { id: 'veg-molokhia', categoryId: 'cooked-veggies', sectionType: 'main', name: 'ملوخية', price: 80, priceNote: 'الطلب 350 جم', image: 'images/menu/ملوخية.jpg' },
   { id: 'veg-zucchini', categoryId: 'cooked-veggies', sectionType: 'main', name: 'كوسة', price: 80, priceNote: 'الطلب 350 جم' },
   { id: 'veg-okra', categoryId: 'cooked-veggies', sectionType: 'main', name: 'بامية', price: 95, priceNote: 'الطلب 350 جم' },
 
@@ -488,13 +492,14 @@ export const MENU_ITEMS: MenuItem[] = [
       { label: 'فرخة كاملة', price: 420 },
     ],
   },
-  { id: 'chk-baladi', categoryId: 'chicken', sectionType: 'main', name: 'فرخة بلدي محمرة', price: 455 },
+  { id: 'chk-baladi', categoryId: 'chicken', sectionType: 'main', name: 'فرخة بلدي محمرة', price: 455, image: 'images/menu/فرخة بلدي محمرة.jpg' },
   {
     id: 'chk-shamort-rice',
     categoryId: 'chicken',
     sectionType: 'main',
     name: 'فرخة شامورت محشية أرز / فريك',
     price: 410,
+    image: 'images/menu/فرخة شامورت محشية.jpg',
     options: ['أرز', 'فريك'],
   },
   {
@@ -503,10 +508,11 @@ export const MENU_ITEMS: MenuItem[] = [
     sectionType: 'main',
     name: 'حمام محشي (أرز / فريك) فرد',
     price: 230,
+    image: 'images/menu/حمام محشي.jpg',
     options: ['أرز', 'فريك'],
     isFeatured: true,
   },
-  { id: 'chk-hamam-kadab', categoryId: 'chicken', sectionType: 'main', name: 'حمام كداب', price: 175 },
+  { id: 'chk-hamam-kadab', categoryId: 'chicken', sectionType: 'main', name: 'حمام كداب', price: 175, image: 'images/menu/حمام كداب.jpg' },
   {
     id: 'chk-muammar-pigeon',
     categoryId: 'chicken',
@@ -516,11 +522,11 @@ export const MENU_ITEMS: MenuItem[] = [
     badge: 'مميز',
     isFeatured: true,
   },
-  { id: 'chk-cordon-bleu', categoryId: 'chicken', sectionType: 'main', name: 'كوردن بلو', price: 180 },
-  { id: 'chk-pane', categoryId: 'chicken', sectionType: 'main', name: 'طلب بانيه', price: 270 },
-  { id: 'chk-strips', categoryId: 'chicken', sectionType: 'main', name: 'طلب استربس', price: 270 },
+  { id: 'chk-cordon-bleu', categoryId: 'chicken', sectionType: 'main', name: 'كوردن بلو', price: 180, image: 'images/menu/كوردن بلو.jpg' },
+  { id: 'chk-pane', categoryId: 'chicken', sectionType: 'main', name: 'طلب بانيه', price: 270, image: 'images/menu/طلب بانيه.jpg' },
+  { id: 'chk-strips', categoryId: 'chicken', sectionType: 'main', name: 'طلب استربس', price: 270, image: 'images/menu/طلب استربس.jpg' },
   { id: 'chk-shawarma', categoryId: 'chicken', sectionType: 'main', name: 'طلب شاورما فراخ', price: 270 },
-  { id: 'chk-fajita', categoryId: 'chicken', sectionType: 'main', name: 'طلب فاهيتا فراخ', price: 270 },
+  { id: 'chk-fajita', categoryId: 'chicken', sectionType: 'main', name: 'طلب فاهيتا فراخ', price: 270, image: 'images/menu/طلب فاهيتا فراخ.jpg' },
   { id: 'chk-piccata', categoryId: 'chicken', sectionType: 'main', name: 'بيكاتا مشروم فراخ', price: 380 },
 
   // ==================== لحوم روزماري (Meat) ====================
@@ -528,22 +534,22 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'meat-onion', categoryId: 'meat', sectionType: 'main', name: 'لحمة بالبصل', price: 395 },
   { id: 'meat-fried-quarter', categoryId: 'meat', sectionType: 'main', name: 'ربع لحمة محمرة', price: 295 },
   { id: 'meat-dawood-half', categoryId: 'meat', sectionType: 'main', name: 'كفتة داود باشا', price: 325 },
-  { id: 'meat-rice-kofta-fried', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز محمر', price: 335 },
-  { id: 'meat-rice-kofta-sauce', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز بالصلصة', price: 380 },
-  { id: 'meat-piccata', categoryId: 'meat', sectionType: 'main', name: 'بيكاتا مشروم لحمة', price: 430 },
+  { id: 'meat-rice-kofta-fried', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز محمر', price: 335, image: 'images/menu/كفتة أرز محمر.jpg' },
+  { id: 'meat-rice-kofta-sauce', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز بالصلصة', price: 380, image: 'images/menu/كفتة أرز بالصلصة.jpg' },
+  { id: 'meat-piccata', categoryId: 'meat', sectionType: 'main', name: 'بيكاتا مشروم لحمة', price: 430, image: 'images/menu/بيكاتا مشروم لحمة.jpg' },
   { id: 'meat-steak', categoryId: 'meat', sectionType: 'main', name: 'استيك', price: 425 },
   { id: 'meat-boftik', categoryId: 'meat', sectionType: 'main', name: 'بفتيك', price: 395 },
-  { id: 'meat-cold-roast', categoryId: 'meat', sectionType: 'main', name: 'لحمة باردة', price: 430 },
-  { id: 'meat-waraqet-lahma', categoryId: 'meat', sectionType: 'main', name: 'ورقة لحمة', price: 395, isFeatured: true },
-  { id: 'meat-waraqet-sujuk', categoryId: 'meat', sectionType: 'main', name: 'ورقة سجق', price: 395 },
-  { id: 'meat-liver-alex', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة اسكندراني', price: 195 },
+  { id: 'meat-cold-roast', categoryId: 'meat', sectionType: 'main', name: 'لحمة باردة', price: 430, image: 'images/menu/لحمة باردة.jpg' },
+  { id: 'meat-waraqet-lahma', categoryId: 'meat', sectionType: 'main', name: 'ورقة لحمة', price: 395, image: 'images/menu/ورقة لحمة.jpg', isFeatured: true },
+  { id: 'meat-waraqet-sujuk', categoryId: 'meat', sectionType: 'main', name: 'ورقة سجق', price: 395, image: 'images/menu/ورقة سجق.jpg' },
+  { id: 'meat-liver-alex', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة اسكندراني', price: 195, image: 'images/menu/ربع كبدة اسكندراني.jpg' },
   { id: 'meat-liver-slices', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة شرائح', price: 195 },
   { id: 'meat-liver-bran', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة بالردة', price: 185 },
 
   // ==================== الساندوتشات (Sandwiches) ====================
-  { id: 'sand-hawawshi', categoryId: 'sandwiches', sectionType: 'main', name: 'حواوشي بلدي', price: 105, isFeatured: true },
-  { id: 'sand-sujuk', categoryId: 'sandwiches', sectionType: 'main', name: 'سجق', price: 95 },
-  { id: 'sand-liver', categoryId: 'sandwiches', sectionType: 'main', name: 'كبدة اسكندراني', price: 95 },
+  { id: 'sand-hawawshi', categoryId: 'sandwiches', sectionType: 'main', name: 'حواوشي بلدي', price: 105, image: 'images/menu/حواوشي بلدي.jpg', isFeatured: true },
+  { id: 'sand-sujuk', categoryId: 'sandwiches', sectionType: 'main', name: 'سجق', price: 95, image: 'images/menu/ساندوتش سجق.jpg' },
+  { id: 'sand-liver', categoryId: 'sandwiches', sectionType: 'main', name: 'كبدة اسكندراني', price: 95, image: 'images/menu/ساندوتش كبدة اسكندراني.jpg' },
   { id: 'sand-kofta', categoryId: 'sandwiches', sectionType: 'main', name: 'كفتة مشوية', price: 95 },
   { id: 'sand-burger', categoryId: 'sandwiches', sectionType: 'main', name: 'برجر', price: 150 },
   { id: 'sand-sausage', categoryId: 'sandwiches', sectionType: 'main', name: 'سوسيس', price: 95 },
@@ -560,6 +566,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'grills',
     sectionType: 'main',
     name: 'فرخة تكا',
+    image: 'images/menu/فرخة تكا.jpg',
     variants: [
       { label: 'ربع ورك', price: 115 },
       { label: 'ربع صدر', price: 125 },
@@ -573,6 +580,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'grills',
     sectionType: 'main',
     name: 'فرخة شيش',
+    image: 'images/menu/فرخة شيش.jpg',
     variants: [
       { label: 'ربع ورك', price: 115 },
       { label: 'ربع صدر', price: 125 },
@@ -585,6 +593,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'grills',
     sectionType: 'main',
     name: 'شيش طاووق',
+    image: 'images/menu/شيش طاووق.jpg',
     variants: [
       { label: 'ربع كيلو', price: 165 },
       { label: 'نصف كيلو', price: 310 },
@@ -616,6 +625,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'grills',
     sectionType: 'main',
     name: 'كفتة حاتي',
+    image: 'images/menu/كفتة حاتي.jpg',
     variants: [
       { label: 'ربع كيلو', price: 210 },
       { label: 'نصف كيلو', price: 395 },
@@ -649,7 +659,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 
   // ==================== مسمط روزماري (Masmat) ====================
-  { id: 'masmat-mombar', categoryId: 'masmat', sectionType: 'main', name: 'نص ممبار', price: 250, isFeatured: true },
+  { id: 'masmat-mombar', categoryId: 'masmat', sectionType: 'main', name: 'نص ممبار', price: 250, image: 'images/menu/نص ممبار.jpg', isFeatured: true },
   { id: 'masmat-kaware', categoryId: 'masmat', sectionType: 'main', name: 'طلب كوارع', price: 395 },
   { id: 'masmat-kersha', categoryId: 'masmat', sectionType: 'main', name: 'كرشة', price: 150 },
   { id: 'masmat-fasha', categoryId: 'masmat', sectionType: 'main', name: 'ربع فشة', price: 160 },
@@ -665,30 +675,32 @@ export const MENU_ITEMS: MenuItem[] = [
     sectionType: 'main',
     name: 'باستا سجق / كبدة',
     price: 165,
+    image: 'images/menu/باستا سجق وكبدة.jpg',
     options: ['سجق', 'كبدة'],
   },
-  { id: 'pasta-bolognese', categoryId: 'pasta', sectionType: 'main', name: 'بولونيز', price: 145 },
+  { id: 'pasta-bolognese', categoryId: 'pasta', sectionType: 'main', name: 'بولونيز', price: 145, image: 'images/menu/بولونيز.jpg' },
   {
     id: 'pasta-white-chicken',
     categoryId: 'pasta',
     sectionType: 'main',
     name: 'مكرونة وايت صوص فراخ ومشروم',
     price: 195,
+    image: 'images/menu/مكرونة وايت صوص فراخ ومشروم.jpg',
     isFeatured: true,
   },
-  { id: 'pasta-bechamel', categoryId: 'pasta', sectionType: 'main', name: 'بشاميل', price: 125 },
+  { id: 'pasta-bechamel', categoryId: 'pasta', sectionType: 'main', name: 'بشاميل', price: 125, image: 'images/menu/مكرونة بشاميل.jpg' },
   { id: 'pasta-negresco', categoryId: 'pasta', sectionType: 'main', name: 'نجرسكو', price: 125 },
 
   // ==================== أطباق جانبية (Sides) ====================
   { id: 'side-puree', categoryId: 'sides', sectionType: 'main', name: 'بطاطس بيوريه', price: 75 },
-  { id: 'side-sauteed', categoryId: 'sides', sectionType: 'main', name: 'سوتيه', price: 75 },
+  { id: 'side-sauteed', categoryId: 'sides', sectionType: 'main', name: 'سوتيه', price: 75, image: 'images/menu/سوتيه.jpg' },
   { id: 'side-fries', categoryId: 'sides', sectionType: 'main', name: 'بطاطس محمرة', price: 50 },
   { id: 'side-vermicelli-nuts', categoryId: 'sides', sectionType: 'main', name: 'شعرية مكسرات', price: 95 },
-  { id: 'side-freek', categoryId: 'sides', sectionType: 'main', name: 'فريك', price: 85 },
-  { id: 'side-white-rice', categoryId: 'sides', sectionType: 'main', name: 'أرز ابيض', price: 45 },
-  { id: 'side-vermicelli-rice', categoryId: 'sides', sectionType: 'main', name: 'أرز بالشعرية', price: 55 },
-  { id: 'side-basmati', categoryId: 'sides', sectionType: 'main', name: 'أرز بسمتي', price: 65 },
-  { id: 'side-rice-liver', categoryId: 'sides', sectionType: 'main', name: 'أرز بالخلطة والكبد والقوانص', price: 95 },
+  { id: 'side-freek', categoryId: 'sides', sectionType: 'main', name: 'فريك', price: 85, image: 'images/menu/فريك.jpg' },
+  { id: 'side-white-rice', categoryId: 'sides', sectionType: 'main', name: 'أرز ابيض', price: 45, image: 'images/menu/أرز ابيض.jpg' },
+  { id: 'side-vermicelli-rice', categoryId: 'sides', sectionType: 'main', name: 'أرز بالشعرية', price: 55, image: 'images/menu/أرز بالشعرية.jpg' },
+  { id: 'side-basmati', categoryId: 'sides', sectionType: 'main', name: 'أرز بسمتي', price: 65, image: 'images/menu/أرز بسمتي.jpg' },
+  { id: 'side-rice-liver', categoryId: 'sides', sectionType: 'main', name: 'أرز بالخلطة والكبد والقوانص', price: 95, image: 'images/menu/أرز بالخلطة والكبد والقوانص.jpg' },
 
   // ==================== صواني وبشاميلات (Trays) ====================
   {
@@ -696,6 +708,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'trays',
     sectionType: 'main',
     name: 'مكرونة بشاميل',
+    image: 'images/menu/مكرونة بشاميل.jpg',
     variants: [
       { label: 'طاجن', price: 195 },
       { label: 'M', price: 360 },
@@ -719,6 +732,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'trays',
     sectionType: 'main',
     name: 'كوسة / مسقعة بشاميل',
+    image: 'images/menu/كوسة بشاميل.jpg',
     options: ['كوسة بشاميل', 'مسقعة بشاميل'],
     variants: [
       { label: 'طاجن', price: 205 },
@@ -741,6 +755,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'trays',
     sectionType: 'main',
     name: 'مسقعة سادة',
+    image: 'images/menu/مسقعة سادة.jpg',
     variants: [
       { label: 'فردين', price: 150 },
       { label: '4 أفراد', price: 195 },
@@ -752,6 +767,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'trays',
     sectionType: 'main',
     name: 'مسقعة لحمة مفرومة',
+    image: 'images/menu/مسقعة لحمة مفرومة.jpg',
     variants: [
       { label: 'طاجن', price: 115 },
       { label: 'M', price: 320 },
@@ -795,14 +811,14 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==================== معجنات (Pastries) ====================
   { id: 'pastry-roqaq-cheese', categoryId: 'pastries', sectionType: 'main', name: 'رقاق ميكس جبن', price: 375 },
-  { id: 'pastry-roqaq-meat', categoryId: 'pastries', sectionType: 'main', name: 'رقاق لحم مفروم', price: 385 },
-  { id: 'pastry-gollash-cheese', categoryId: 'pastries', sectionType: 'main', name: 'جلاش ميكس جبن', price: 375 },
-  { id: 'pastry-gollash-meat', categoryId: 'pastries', sectionType: 'main', name: 'جلاش لحم مفروم', price: 385 },
+  { id: 'pastry-roqaq-meat', categoryId: 'pastries', sectionType: 'main', name: 'رقاق لحم مفروم', price: 385, image: 'images/menu/رقاق لحم مفروم.jpg' },
+  { id: 'pastry-gollash-cheese', categoryId: 'pastries', sectionType: 'main', name: 'جلاش ميكس جبن', price: 375, image: 'images/menu/جلاش ميكس جبن.jpg' },
+  { id: 'pastry-gollash-meat', categoryId: 'pastries', sectionType: 'main', name: 'جلاش لحم مفروم', price: 385, image: 'images/menu/جلاش لحم مفروم.jpg' },
   { id: 'pastry-roqaq-half', categoryId: 'pastries', sectionType: 'main', name: 'نصف صينية رقاق باللحمة المفرومة', price: 205 },
 
   // ==================== فتة روزماري (Fattah) ====================
   { id: 'fattah-plain', categoryId: 'fattah', sectionType: 'main', name: 'فتة سادة فرد', price: 90 },
-  { id: 'fattah-shawarma', categoryId: 'fattah', sectionType: 'main', name: 'فتة شاورما فراخ', price: 215 },
+  { id: 'fattah-shawarma', categoryId: 'fattah', sectionType: 'main', name: 'فتة شاورما فراخ', price: 215, image: 'images/menu/فتة شاورما فراخ.jpg' },
   { id: 'fattah-kaware-boneless', categoryId: 'fattah', sectionType: 'main', name: 'فتة كوارع مخلية', price: 450, isFeatured: true },
   { id: 'fattah-kaware', categoryId: 'fattah', sectionType: 'main', name: 'فتة كوارع فرد', price: 305 },
 
@@ -822,8 +838,8 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'tagine-orzo-giblets', categoryId: 'tagines', sectionType: 'main', name: 'طاجن لسان عصفور كبدة وقوانص', price: 225 },
   { id: 'tagine-freek-plain', categoryId: 'tagines', sectionType: 'main', name: 'طاجن فريك سادة', price: 155 },
   { id: 'tagine-akawi-onion', categoryId: 'tagines', sectionType: 'main', name: 'طاجن عكاوي بالبصل', price: 345 },
-  { id: 'tagine-okra-meat', categoryId: 'tagines', sectionType: 'main', name: 'طاجن بامية باللحمة', price: 295 },
-  { id: 'tagine-muammar-rice', categoryId: 'tagines', sectionType: 'main', name: 'طاجن رز معمر', price: 235 },
+  { id: 'tagine-okra-meat', categoryId: 'tagines', sectionType: 'main', name: 'طاجن بامية باللحمة', price: 295, image: 'images/menu/طاجن بامية باللحمة.jpg' },
+  { id: 'tagine-muammar-rice', categoryId: 'tagines', sectionType: 'main', name: 'طاجن رز معمر', price: 235, image: 'images/menu/طاجن رز معمر.jpg' },
 
   // ==================== محاشي روزماري (Mahashi) ====================
   {
@@ -831,6 +847,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'mahashi',
     sectionType: 'main',
     name: 'مشكل محاشي',
+    image: 'images/menu/مشكل محاشي.jpg',
     variants: [
       { label: 'نصف', price: 135 },
       { label: 'كيلو', price: 235 },
@@ -842,6 +859,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'mahashi',
     sectionType: 'main',
     name: 'كرنب',
+    image: 'images/menu/محشي كرنب.jpg',
     variants: [
       { label: 'نصف', price: 140 },
       { label: 'كيلو', price: 245 },
@@ -852,6 +870,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'mahashi',
     sectionType: 'main',
     name: 'كوسة / فلفل / باذنجان',
+    image: 'images/menu/محشي كوسة وفلفل وباذنجان.jpg',
     variants: [
       { label: 'نصف', price: 135 },
       { label: 'كيلو', price: 235 },
@@ -865,6 +884,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'mahashi',
     sectionType: 'main',
     name: 'ورق عنب',
+    image: 'images/menu/محشي ورق عنب.jpg',
     variants: [
       { label: 'نصف', price: 155 },
       { label: 'كيلو', price: 285 },
@@ -1022,9 +1042,9 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 
   // ==================== فطير حلو (Sweet Feteer) ====================
-  { id: 'feteer-sweet-sugar-milk', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير سكر ولبن', price: 105, addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-sugar-milk', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير سكر ولبن', price: 105, image: 'images/menu/فطير سكر ولبن.jpg', addons: SWEET_FETEER_ADDONS },
   { id: 'feteer-sweet-custard', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير كاسترد', price: 120, addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-nutella', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير نوتيلا', price: 145, addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-nutella', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير نوتيلا', price: 145, image: 'images/menu/فطير نوتيلا.jpg', addons: SWEET_FETEER_ADDONS },
   { id: 'feteer-sweet-nutella-banana', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير نوتيلا موز', price: 165, addons: SWEET_FETEER_ADDONS },
   { id: 'feteer-sweet-four-season', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير فورسيزون', price: 260, addons: SWEET_FETEER_ADDONS },
   { id: 'feteer-sweet-rosemary-apple', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير روزماري تفاح وقرفة', price: 195, addons: SWEET_FETEER_ADDONS, badge: 'مميز' },
@@ -1350,7 +1370,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'rtc-chk-kofta', categoryId: 'rtc-chicken', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة فراخ فروزن', price: 245, badge: 'جاهز للطهي' },
   { id: 'rtc-chk-nuggets', categoryId: 'rtc-chicken', sectionType: 'ready-to-cook', name: 'نص كيلو ناجتس', price: 210, badge: 'جاهز للطهي' },
   { id: 'rtc-chk-grill', categoryId: 'rtc-chicken', sectionType: 'ready-to-cook', name: 'نص كيلو تشيكن جريل', price: 260, badge: 'جاهز للطهي' },
-  { id: 'rtc-chk-marinated', categoryId: 'rtc-chicken', sectionType: 'ready-to-cook', name: 'فرخة متبلة', price: 360, badge: 'جاهز للطهي' },
+  { id: 'rtc-chk-marinated', categoryId: 'rtc-chicken', sectionType: 'ready-to-cook', name: 'فرخة متبلة', price: 360, image: 'images/menu/فرخة متبلة جاهزة للطهي.jpg', badge: 'جاهز للطهي' },
   {
     id: 'rtc-chk-pigeon',
     categoryId: 'rtc-chicken',
@@ -1363,7 +1383,7 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==================== READY TO COOK: لحوم فروزن ====================
   { id: 'rtc-meat-hati', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة حاتي', price: 300, badge: 'فروزن' },
-  { id: 'rtc-meat-dawood', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة داوود باشا', price: 275, badge: 'فروزن' },
+  { id: 'rtc-meat-dawood', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة داوود باشا', price: 275, image: 'images/menu/كفتة داود باشا فروزن.jpg', badge: 'فروزن' },
   { id: 'rtc-meat-rice-kofta', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كفتة أرز فروزن', price: 290, badge: 'فروزن' },
   { id: 'rtc-meat-boftik', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو بفتيك فروزن', price: 360, badge: 'فروزن' },
   { id: 'rtc-meat-kebab-halla', categoryId: 'rtc-meat', sectionType: 'ready-to-cook', name: 'نص كيلو كباب حله فروزن', price: 390, badge: 'فروزن' },
@@ -1389,14 +1409,15 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'rtc-app-kibbeh', categoryId: 'rtc-appetizers', sectionType: 'ready-to-cook', name: 'دستة كبيبة سوري', price: 350, badge: 'دستة' },
 
   // ==================== READY TO COOK: المحاشي ====================
-  { id: 'rtc-mahashi-grape', categoryId: 'rtc-mahashi', sectionType: 'ready-to-cook', name: 'كيلو ورق عنب', price: 240, badge: 'جاهز للطهي' },
-  { id: 'rtc-mahashi-cabbage', categoryId: 'rtc-mahashi', sectionType: 'ready-to-cook', name: 'كيلو كرنب', price: 205, badge: 'جاهز للطهي' },
+  { id: 'rtc-mahashi-grape', categoryId: 'rtc-mahashi', sectionType: 'ready-to-cook', name: 'كيلو ورق عنب', price: 240, image: 'images/menu/كيلو ورق عنب جاهز للطهي.jpg', badge: 'جاهز للطهي' },
+  { id: 'rtc-mahashi-cabbage', categoryId: 'rtc-mahashi', sectionType: 'ready-to-cook', name: 'كيلو كرنب', price: 205, image: 'images/menu/كيلو كرنب جاهز للطهي.jpg', badge: 'جاهز للطهي' },
   {
     id: 'rtc-mahashi-mix',
     categoryId: 'rtc-mahashi',
     sectionType: 'ready-to-cook',
     name: 'كيلو مشكل (كوسة - فلفل - باذنجان)',
     price: 195,
+    image: 'images/menu/كيلو مشكل جاهز للطهي.jpg',
     badge: 'جاهز للطهي',
   },
 
