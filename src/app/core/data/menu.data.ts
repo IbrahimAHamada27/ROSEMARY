@@ -542,7 +542,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'meat-boftik', categoryId: 'meat', sectionType: 'main', name: 'بفتيك', price: 395 },
   { id: 'meat-cold-roast', categoryId: 'meat', sectionType: 'main', name: 'لحمة باردة', price: 430, image: 'images/menu/لحمة باردة.jpg' },
   { id: 'meat-waraqet-lahma', categoryId: 'meat', sectionType: 'main', name: 'ورقة لحمة', price: 395, image: 'images/menu/ورقة لحمة.jpg', isFeatured: true },
-  { id: 'meat-waraqet-sujuk', categoryId: 'meat', sectionType: 'main', name: 'ورقة سجق', price: 395, image: 'images/menu/ورقة سجق.jpg' },
+  { id: 'meat-waraqet-sujuk', categoryId: 'meat', sectionType: 'main', name: 'ورقة سجق', price: 395, image: 'images/menu/ورقة لحمة.jpg' },
   { id: 'meat-liver-alex', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة اسكندراني', price: 195, image: 'images/menu/ربع كبدة اسكندراني.jpg' },
   { id: 'meat-liver-slices', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة شرائح', price: 195 },
   { id: 'meat-liver-bran', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة بالردة', price: 185 },
