@@ -900,6 +900,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي خضراوات',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 195 },
       { label: 'كبير', price: 255 },
@@ -912,6 +913,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي رومي',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 195 },
       { label: 'كبير', price: 255 },
@@ -924,6 +926,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي ميكس جبن',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 225 },
       { label: 'كبير', price: 285 },
@@ -936,6 +939,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي سوسيس',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 220 },
       { label: 'كبير', price: 265 },
@@ -948,6 +952,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي سجق',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 225 },
       { label: 'كبير', price: 290 },
@@ -960,6 +965,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي سلامي',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 225 },
       { label: 'كبير', price: 285 },
@@ -972,6 +978,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي مفروم',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 245 },
       { label: 'كبير', price: 275 },
@@ -984,6 +991,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي بسطرمة',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 225 },
       { label: 'كبير', price: 285 },
@@ -996,6 +1004,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي سوبر سوبريم',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 255 },
       { label: 'كبير', price: 295 },
@@ -1009,6 +1018,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي فراخ',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 245 },
       { label: 'كبير', price: 290 },
@@ -1021,6 +1031,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي تونة',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 255 },
       { label: 'كبير', price: 295 },
@@ -1033,6 +1044,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categoryId: 'feteer-sharqi',
     sectionType: 'main',
     name: 'فطير شرقي ميكس لحوم',
+    image: 'images/menu/مشلتت فلاحي.jpg',
     variants: [
       { label: 'وسط', price: 275 },
       { label: 'كبير', price: 325 },
@@ -1044,18 +1056,18 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==================== فطير حلو (Sweet Feteer) ====================
   { id: 'feteer-sweet-sugar-milk', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير سكر ولبن', price: 105, image: 'images/menu/فطير سكر ولبن.jpg', addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-custard', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير كاسترد', price: 120, addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-custard', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير كاسترد', price: 120, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
   { id: 'feteer-sweet-nutella', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير نوتيلا', price: 145, image: 'images/menu/فطير نوتيلا.jpg', addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-nutella-banana', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير نوتيلا موز', price: 165, addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-four-season', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير فورسيزون', price: 260, addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-rosemary-apple', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير روزماري تفاح وقرفة', price: 195, addons: SWEET_FETEER_ADDONS, badge: 'مميز' },
-  { id: 'feteer-sweet-fruit-cream-honey', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير فواكه قشطة وعسل', price: 295, addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-nutella-banana', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير نوتيلا موز', price: 165, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-four-season', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير فورسيزون', price: 260, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-rosemary-apple', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير روزماري تفاح وقرفة', price: 195, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS, badge: 'مميز' },
+  { id: 'feteer-sweet-fruit-cream-honey', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير فواكه قشطة وعسل', price: 295, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
   { id: 'feteer-sweet-meshaltet-falahi', categoryId: 'feteer-sweet', sectionType: 'main', name: 'مشلتت فلاحي', price: 225, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS, isFeatured: true },
   { id: 'feteer-sweet-cream-honey', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير قشطة وعسل', price: 245, image: 'images/menu/فطير قشطة وعسل.jpg', addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-lotus', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير لوتس', price: 195, addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-lotus-oreo', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير لوتس وأوريو', price: 235, addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-meshaltet-sugar', categoryId: 'feteer-sweet', sectionType: 'main', name: 'مشلتت بالسكر', price: 225, addons: SWEET_FETEER_ADDONS },
-  { id: 'feteer-sweet-meshaltet-family', categoryId: 'feteer-sweet', sectionType: 'main', name: 'مشلتت عائلي', price: 275, addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-lotus', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير لوتس', price: 195, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-lotus-oreo', categoryId: 'feteer-sweet', sectionType: 'main', name: 'فطير لوتس وأوريو', price: 235, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-meshaltet-sugar', categoryId: 'feteer-sweet', sectionType: 'main', name: 'مشلتت بالسكر', price: 225, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
+  { id: 'feteer-sweet-meshaltet-family', categoryId: 'feteer-sweet', sectionType: 'main', name: 'مشلتت عائلي', price: 275, image: 'images/menu/مشلتت فلاحي.jpg', addons: SWEET_FETEER_ADDONS },
 
   // ==================== بيتزا شرقي (Oriental Pizza) ====================
   {
