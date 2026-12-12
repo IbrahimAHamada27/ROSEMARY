@@ -265,8 +265,8 @@ export const MENU_ITEMS: MenuItem[] = [
   // ==================== الشوربة (Soups) ====================
   { id: 'soup-orzo', categoryId: 'soups', sectionType: 'main', name: 'شوربة لسان عصفور', price: 55, image: 'images/menu/شوربة لسان عصفور.jpg' },
   { id: 'soup-kaware-plain', categoryId: 'soups', sectionType: 'main', name: 'شوربة كوارع سادة', price: 55 },
-  { id: 'soup-vermicelli-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة شعيرية بالخضار', price: 65 },
-  { id: 'soup-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة خضار', price: 55, image: 'images/menu/شوربة خضار.jpg' },
+  { id: 'soup-vermicelli-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة شعيرية بالخضار', price: 65, image: 'images/menu/شوربة خضار.jpg' },
+  { id: 'soup-veg', categoryId: 'soups', sectionType: 'main', name: 'شوربة خضار', price: 55 },
   { id: 'soup-lentil', categoryId: 'soups', sectionType: 'main', name: 'شوربة عدس', price: 75, image: 'images/menu/شوربة عدس.jpg' },
   {
     id: 'soup-cream-chicken',
@@ -532,7 +532,7 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==================== لحوم روزماري (Meat) ====================
   { id: 'meat-kebab-halla', categoryId: 'meat', sectionType: 'main', name: 'كباب حلة', price: 430 },
-  { id: 'meat-onion', categoryId: 'meat', sectionType: 'main', name: 'لحمة بالبصل', price: 395, image: 'images/menu/لحمة بالبصل.jpg' },
+  { id: 'meat-onion', categoryId: 'meat', sectionType: 'main', name: 'لحمة بالبصل', price: 395 },
   { id: 'meat-fried-quarter', categoryId: 'meat', sectionType: 'main', name: 'ربع لحمة محمرة', price: 295 },
   { id: 'meat-dawood-half', categoryId: 'meat', sectionType: 'main', name: 'كفتة داود باشا', price: 325 },
   { id: 'meat-rice-kofta-fried', categoryId: 'meat', sectionType: 'main', name: 'كفتة أرز محمر', price: 335 },
@@ -541,8 +541,8 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'meat-steak', categoryId: 'meat', sectionType: 'main', name: 'استيك', price: 425 },
   { id: 'meat-boftik', categoryId: 'meat', sectionType: 'main', name: 'بفتيك', price: 395 },
   { id: 'meat-cold-roast', categoryId: 'meat', sectionType: 'main', name: 'لحمة باردة', price: 430, image: 'images/menu/لحمة باردة.jpg' },
-  { id: 'meat-waraqet-lahma', categoryId: 'meat', sectionType: 'main', name: 'ورقة لحمة', price: 395, image: 'images/menu/ورقة لحمة.jpg', isFeatured: true },
-  { id: 'meat-waraqet-sujuk', categoryId: 'meat', sectionType: 'main', name: 'ورقة سجق', price: 395, image: 'images/menu/ورقة سجق.jpg' },
+  { id: 'meat-waraqet-lahma', categoryId: 'meat', sectionType: 'main', name: 'ورقة لحمة', price: 395, image: 'images/menu/لحمة بالبصل.jpg', isFeatured: true },
+  { id: 'meat-waraqet-sujuk', categoryId: 'meat', sectionType: 'main', name: 'ورقة سجق', price: 395, image: 'images/menu/ورقة لحمة.jpg' },
   { id: 'meat-liver-alex', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة اسكندراني', price: 195, image: 'images/menu/ربع كبدة اسكندراني.jpg' },
   { id: 'meat-liver-slices', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة شرائح', price: 195 },
   { id: 'meat-liver-bran', categoryId: 'meat', sectionType: 'main', name: 'ربع كبدة بالردة', price: 185 },
@@ -819,8 +819,8 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==================== فتة روزماري (Fattah) ====================
   { id: 'fattah-plain', categoryId: 'fattah', sectionType: 'main', name: 'فتة سادة فرد', price: 90 },
-  { id: 'fattah-shawarma', categoryId: 'fattah', sectionType: 'main', name: 'فتة شاورما فراخ', price: 215, image: 'images/menu/فتة شاورما فراخ.jpg' },
-  { id: 'fattah-kaware-boneless', categoryId: 'fattah', sectionType: 'main', name: 'فتة كوارع مخلية', price: 450, isFeatured: true },
+  { id: 'fattah-shawarma', categoryId: 'fattah', sectionType: 'main', name: 'فتة شاورما فراخ', price: 215 },
+  { id: 'fattah-kaware-boneless', categoryId: 'fattah', sectionType: 'main', name: 'فتة كوارع مخلية', price: 450, image: 'images/menu/فتة شاورما فراخ.jpg', isFeatured: true },
   { id: 'fattah-kaware', categoryId: 'fattah', sectionType: 'main', name: 'فتة كوارع فرد', price: 305 },
 
   // ==================== حلو روزماري (Desserts) ====================
