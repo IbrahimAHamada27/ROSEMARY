@@ -12,6 +12,8 @@ export interface Branch {
     lng: number;
   };
   mapsUrl: string;
+  /** صفحة تقييمات الفرع على جوجل ماب */
+  reviewsUrl?: string;
   highlight: string;
 }
 

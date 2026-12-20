@@ -33,6 +33,11 @@ export const routes: Routes = [
     title: 'روزماري — تواصل معنا',
   },
   {
+    path: 'links',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactComponent),
+    title: 'روزماري — كل اللينكات',
+  },
+  {
     path: '**',
     redirectTo: '',
   },
