@@ -77,19 +77,26 @@ describe('order utils', () => {
       },
       payment: PAYMENT_METHODS.find((p) => p.id === 'instapay')!,
     });
-    expect(text).toContain('الفرع: فرع شيراتون');
-    expect(text).toContain('1) كفتة (كيلو) × 2');
+    expect(text).toContain('*الفرع:* فرع شيراتون');
+    expect(text).toContain('*1. كفتة* — كيلو');
+    expect(text).toContain('2 × 100 = *200 ج.م*');
     expect(text).toContain('ملاحظة: من غير بصل');
     expect(text).toContain('التوصيل (مصر الجديدة): 70 ج.م');
     expect(text).toContain('*الإجمالي: 270 ج.م*');
     expect(text).toContain('عدد الأفراد: 4');
-    expect(text).toContain('إنستاباي على 01001511442');
-    expect(text).toContain('الميعاد: في أقرب وقت');
+    expect(text).toContain('رقم التحويل: 01001511442');
+    expect(text).toContain('*الميعاد:* في أقرب وقت');
+    expect(text).not.toContain('ملاحظات*');
   });
 
   it('formats a scheduled order time', () => {
     expect(formatSchedule('2026-12-24', '15:30')).toBe('الخميس 24/12 الساعة 3:30 م');
     expect(formatSchedule('2026-12-25', '00:15')).toBe('الجمعة 25/12 الساعة 12:15 ص');
+  });
+
+  it('sends Obour orders to the Al Hayat Town WhatsApp', () => {
+    expect(obour.whatsappInternational).toBe('201044002348');
+    expect(ORDERING_BRANCHES.every((b) => b.freeDeliveryOver === undefined)).toBe(true);
   });
 
   it('only offers card payment for pickup', () => {

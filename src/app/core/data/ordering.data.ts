@@ -34,8 +34,8 @@ export const ORDERING_BRANCHES: OrderingBranch[] = [
   {
     branchId: 'obour-hayat',
     label: 'فرع العبور — مول الحياة تاون',
-    whatsappInternational: '201116022063',
-    phone: '01116022063',
+    whatsappInternational: '201044002348',
+    phone: '01044002348',
     hours: { open: 12 * 60, close: 26 * 60 },
     hoursLabel: 'من 12 الضهر لحد 2 بالليل',
     zones: [
