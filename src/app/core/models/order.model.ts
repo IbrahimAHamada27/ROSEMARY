@@ -40,6 +40,8 @@ export interface PaymentMethod {
   /** رقم التحويل (إنستاباي / فودافون كاش) */
   account?: string;
   hint: string;
+  /** متاحة في الاستلام من الفرع بس (زي الفيزا — الطيار مش معاه ماكينة) */
+  pickupOnly?: boolean;
 }
 
 export interface CartAddon {

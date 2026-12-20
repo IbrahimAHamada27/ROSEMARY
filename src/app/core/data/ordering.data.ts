@@ -62,8 +62,13 @@ export const ORDERING_BRANCHES: OrderingBranch[] = [
 
 /** بيانات الدفع موحدة لكل الفروع. */
 export const PAYMENT_METHODS: PaymentMethod[] = [
-  { id: 'cash', name: 'كاش عند الاستلام', hint: 'ادفع للطيار أو في الفرع.' },
-  { id: 'card', name: 'فيزا عند الاستلام', hint: 'ادفع بالكارت وقت الاستلام.' },
+  { id: 'cash', name: 'كاش', hint: 'ادفع كاش للطيار أو في الفرع.' },
+  {
+    id: 'card',
+    name: 'فيزا في الفرع',
+    hint: 'الدفع بالفيزا متاح في الاستلام من الفرع بس.',
+    pickupOnly: true,
+  },
   {
     id: 'instapay',
     name: 'إنستاباي',

@@ -6,6 +6,7 @@ import {
   cartSubtotal,
   deliveryFee,
   isBranchOpen,
+  formatSchedule,
   normalizeEgyptPhone,
 } from './order.utils';
 
@@ -83,5 +84,15 @@ describe('order utils', () => {
     expect(text).toContain('*الإجمالي: 270 ج.م*');
     expect(text).toContain('عدد الأفراد: 4');
     expect(text).toContain('إنستاباي على 01001511442');
+    expect(text).toContain('الميعاد: في أقرب وقت');
+  });
+
+  it('formats a scheduled order time', () => {
+    expect(formatSchedule('2026-12-24', '15:30')).toBe('الخميس 24/12 الساعة 3:30 م');
+    expect(formatSchedule('2026-12-25', '00:15')).toBe('الجمعة 25/12 الساعة 12:15 ص');
+  });
+
+  it('only offers card payment for pickup', () => {
+    expect(PAYMENT_METHODS.find((p) => p.id === 'card')?.pickupOnly).toBe(true);
   });
 });

@@ -79,11 +79,13 @@ export interface OrderSummary {
   lines: CartLine[];
   customer: CustomerDetails;
   payment: PaymentMethod;
+  /** ميعاد الحجز لو العميل اختار ميعاد تاني (نص جاهز للعرض) */
+  scheduledFor?: string;
 }
 
 /** نص رسالة الواتساب اللي بتوصل للفرع. */
 export function buildOrderMessage(order: OrderSummary): string {
-  const { branch, type, zone, lines, customer, payment } = order;
+  const { branch, type, zone, lines, customer, payment, scheduledFor } = order;
   const subtotal = cartSubtotal(lines);
   const fee = type === 'delivery' ? deliveryFee(branch, zone, subtotal) : undefined;
   const sep = '━━━━━━━━━━━━';
@@ -92,6 +94,7 @@ export function buildOrderMessage(order: OrderSummary): string {
   out.push('*طلب جديد من موقع روزماري*');
   out.push(`الفرع: ${branch.label}`);
   out.push(`نوع الطلب: ${type === 'delivery' ? 'توصيل' : 'استلام من الفرع'}`);
+  out.push(`الميعاد: ${scheduledFor ? `*حجز — ${scheduledFor}*` : 'في أقرب وقت'}`);
   out.push(sep);
 
   lines.forEach((line, i) => {
@@ -137,6 +140,23 @@ export function buildOrderMessage(order: OrderSummary): string {
 
 export function whatsappUrl(international: string, text: string): string {
   return `https://wa.me/${international}?text=${encodeURIComponent(text)}`;
+}
+
+/** تاريخ النهارده بتوقيت القاهرة بصيغة yyyy-mm-dd (لحقل التاريخ). */
+export function cairoToday(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(now);
+}
+
+/** "2026-12-24" + "15:30" → "الخميس 24/12 الساعة 3:30 م" */
+export function formatSchedule(date: string, time: string): string {
+  const [y, mo, d] = date.split('-').map(Number);
+  const [h, mi] = time.split(':').map(Number);
+  const day = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(y, mo - 1, d)),
+  );
+  const h12 = h % 12 || 12;
+  const period = h < 12 ? 'ص' : 'م';
+  return `${day} ${d}/${mo} الساعة ${h12}:${String(mi).padStart(2, '0')} ${period}`;
 }
 
 /** موبايل مصري: 010 / 011 / 012 / 015 + 8 أرقام. بيقبل أرقام عربي. */

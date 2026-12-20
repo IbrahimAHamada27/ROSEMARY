@@ -14,6 +14,8 @@ import { MenuService } from '../../core/services/menu.service';
 import {
   buildOrderMessage,
   cairoMinutesNow,
+  cairoToday,
+  formatSchedule,
   deliveryFee,
   formatMoney,
   isBranchOpen,
@@ -68,6 +70,11 @@ export class CartComponent {
   readonly landmark = signal(this.saved.landmark ?? '');
   readonly people = signal('');
   readonly notes = signal('');
+  /** دلوقتي ولا حجز لميعاد تاني */
+  readonly when = signal<'asap' | 'later'>('asap');
+  readonly scheduleDate = signal('');
+  readonly scheduleTime = signal('');
+  readonly today = cairoToday();
 
   readonly submitted = signal(false);
   readonly sentUrl = signal('');
@@ -94,9 +101,30 @@ export class CartComponent {
     return b ? isBranchOpen(b, this.nowMinutes()) : true;
   });
 
-  readonly payment = computed(
-    () => this.payments.find((p) => p.id === this.paymentId()) ?? this.payments[0],
+  /** الفيزا في الاستلام من الفرع بس، لأن الطيار مش معاه ماكينة */
+  readonly availablePayments = computed(() =>
+    this.payments.filter((p) => !p.pickupOnly || this.type() === 'pickup'),
   );
+
+  readonly payment = computed(
+    () =>
+      this.availablePayments().find((p) => p.id === this.paymentId()) ??
+      this.availablePayments()[0],
+  );
+
+  readonly scheduleLabel = computed(() =>
+    this.when() === 'later' && this.scheduleDate() && this.scheduleTime()
+      ? formatSchedule(this.scheduleDate(), this.scheduleTime())
+      : '',
+  );
+
+  /** الميعاد المختار جوه مواعيد الفرع؟ */
+  readonly scheduleInHours = computed(() => {
+    const b = this.branch();
+    if (!b || !this.scheduleTime()) return true;
+    const [h, m] = this.scheduleTime().split(':').map(Number);
+    return isBranchOpen(b, h * 60 + m);
+  });
 
   readonly fee = computed(() => {
     const z = this.zone();
@@ -127,6 +155,15 @@ export class CartComponent {
     if (!this.phoneValid()) list.push('اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01)');
     if (this.type() === 'delivery' && this.address().trim().length < 6) {
       list.push('اكتب العنوان بالتفصيل');
+    }
+    if (this.when() === 'later') {
+      if (!this.scheduleDate() || !this.scheduleTime()) {
+        list.push('اختار يوم وساعة الحجز');
+      } else if (this.scheduleDate() < this.today) {
+        list.push('ميعاد الحجز لازم يكون النهارده أو بعد كده');
+      } else if (!this.scheduleInHours()) {
+        list.push('ميعاد الحجز برة مواعيد الفرع');
+      }
     }
     if (this.unavailableLines().length) {
       list.push('شيل الأصناف اللي مش متاحة في الفرع ده');
@@ -175,6 +212,7 @@ export class CartComponent {
       lines: this.cart.lines(),
       customer,
       payment: this.payment(),
+      scheduledFor: this.scheduleLabel() || undefined,
     });
     const url = whatsappUrl(branch.whatsappInternational, text);
 
@@ -190,6 +228,9 @@ export class CartComponent {
     this.submitted.set(false);
     this.notes.set('');
     this.people.set('');
+    this.when.set('asap');
+    this.scheduleDate.set('');
+    this.scheduleTime.set('');
   }
 
   private saveCustomer(): void {
@@ -197,7 +238,7 @@ export class CartComponent {
       type: this.type(),
       zoneId: this.zoneId(),
       pickupBranchId: this.pickupBranchId() || undefined,
-      paymentId: this.paymentId(),
+      paymentId: this.payment().id,
       name: this.name().trim(),
       phone: this.phone().trim(),
       address: this.address().trim(),

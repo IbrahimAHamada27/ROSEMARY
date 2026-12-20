@@ -124,6 +124,31 @@
               </div>
             }
 
+            <span class="field-label">الميعاد</span>
+            <div class="segmented" role="radiogroup" aria-label="الميعاد">
+              <button type="button" role="radio" [attr.aria-checked]="when() === 'asap'"
+                [class.active]="when() === 'asap'" (click)="when.set('asap')">في أقرب وقت</button>
+              <button type="button" role="radio" [attr.aria-checked]="when() === 'later'"
+                [class.active]="when() === 'later'" (click)="when.set('later')">حجز لميعاد تاني</button>
+            </div>
+            @if (when() === 'later') {
+              <div class="fields-grid">
+                <label class="field">
+                  <span class="field-label">اليوم</span>
+                  <input type="date" [min]="today" [ngModel]="scheduleDate()"
+                    (ngModelChange)="scheduleDate.set($event)"
+                    [class.invalid]="submitted() && (!scheduleDate() || scheduleDate() < today)" />
+                </label>
+                <label class="field">
+                  <span class="field-label">الساعة</span>
+                  <input type="time" step="900" [ngModel]="scheduleTime()"
+                    (ngModelChange)="scheduleTime.set($event)"
+                    [class.invalid]="submitted() && (!scheduleTime() || !scheduleInHours())" />
+                </label>
+              </div>
+              <p class="field-hint">الأوردرات الكبيرة بتحتاج وقت تجهيز، فاحجز بدري. الفرع هيأكد الميعاد معاك.</p>
+            }
+
             @if (branch(); as b) {
               <div class="branch-info">
                 <p>
@@ -131,8 +156,8 @@
                   مواعيد الفرع {{ b.hoursLabel }}
                 </p>
                 <p>{{ b.prepTime }}@if (type() === 'delivery') {، و{{ b.deliveryTime }}}.</p>
-                @if (!isOpen()) {
-                  <p class="closed-note">الفرع مقفول دلوقتي. تقدر تبعت الطلب والفرع هيرد عليك أول ما يفتح.</p>
+                @if (!isOpen() && when() === 'asap') {
+                  <p class="closed-note">الفرع مقفول دلوقتي. تقدر تبعت الطلب أو تحجزه لميعاد تاني، والفرع هيرد عليك أول ما يفتح.</p>
                 }
                 @if (b.unavailableNote && unavailableLines().length) {
                   <p class="closed-note">{{ b.unavailableNote }}</p>
@@ -187,15 +212,18 @@
           <section class="panel royal-card" aria-labelledby="pay-title">
             <h2 id="pay-title">طريقة الدفع</h2>
             <div class="pay-options" role="radiogroup" aria-label="طريقة الدفع">
-              @for (p of payments; track p.id) {
+              @for (p of availablePayments(); track p.id) {
                 <button type="button" role="radio" class="pay-option"
-                  [attr.aria-checked]="paymentId() === p.id" [class.active]="paymentId() === p.id"
+                  [attr.aria-checked]="payment().id === p.id" [class.active]="payment().id === p.id"
                   (click)="paymentId.set(p.id)">
                   {{ p.name }}
                 </button>
               }
             </div>
             <p class="field-hint">{{ payment().hint }}</p>
+            @if (type() === 'delivery') {
+              <p class="field-hint">الدفع بالفيزا متاح في الاستلام من الفرع بس.</p>
+            }
             @if (payment().account; as account) {
               <div class="account-box">
                 <span>رقم {{ payment().name }}</span>
@@ -226,6 +254,12 @@
                     <span class="muted">اختار المنطقة</span>
                   }
                 </dd>
+              </div>
+            }
+            @if (scheduleLabel()) {
+              <div>
+                <dt>الميعاد</dt>
+                <dd>{{ scheduleLabel() }}</dd>
               </div>
             }
             <div class="sum-total">
