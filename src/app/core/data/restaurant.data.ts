@@ -10,8 +10,6 @@ export const RESTAURANT_INFO: RestaurantInfo = {
     'نوفر وجبات متكاملة للمصانع والشركات بمعايير عالية من الجودة والنظافة والتزام في المواعيد وتنوع في المنيو، كما نقدم خدمات كاترينج للأفراح والمناسبات بإدارة احترافية وطعم مميز.',
   charityNote:
     'نوفر جميع وجبات الإطعام الخيري بأسعار مميزة للكميات.',
-  // TODO: بدّل ده بلينك "اكتب تقييم" الرسمي من Google Business Profile (g.page/r/.../review)
-  reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85+%D8%B1%D9%88%D8%B2%D9%85%D8%A7%D8%B1%D9%8A+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1',
   branches: [
     {
       id: 'sheraton',
@@ -35,10 +33,12 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       district: 'الحي السادس - العبور',
       services: ['توصيل', 'استلام من الفرع'],
       coordinates: {
-        lat: 30.245955661612,
-        lng: 31.473456043575,
+        lat: 30.2074414,
+        lng: 31.4699547,
       },
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=30.245955661612,31.473456043575',
+      mapsUrl: 'https://maps.google.com/?cid=5941298368817976502',
+      reviewsUrl:
+        'https://www.google.com/maps/place/Rosemary/@30.2074414,31.4699547,17z/data=!4m8!3m7!1s0x14581b5ba363a763:0x5273bb635a00d4b6!8m2!3d30.2074414!4d31.4699547!9m1!1b1!16s%2Fg%2F11jz1qlkp9',
       highlight: 'يخدم مدينة العبور والحي السادس والمناطق المحيطة بخدمات التوصيل والاستلام.',
     },
     {
@@ -50,7 +50,9 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       address: 'مدينة العبور، الحي السادس، مول الحياة تاون',
       district: 'الحي السادس - مول الحياة تاون',
       services: ['صالة', 'توصيل', 'استلام من الفرع'],
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Al+Hayat+Town+Mall+El+Obour+City+Egypt',
+      mapsUrl: 'https://maps.app.goo.gl/QZRdJHpzffA2MXsU8',
+      reviewsUrl:
+        'https://www.google.com/maps/place/Rosemary+Restaurant/@30.2082627,31.4592602,19z/data=!4m8!3m7!1s0x14581b0023cc9a9b:0x923610c0f0550348!8m2!3d30.2082615!4d31.4586165!9m1!1b1!16s%2Fg%2F11_10kbw5r',
       highlight: 'فرعنا الجديد في مول الحياة تاون بالحي السادس — مدينة العبور بصالة استقبال وخدمات التوصيل والاستلام.',
     },
   ],

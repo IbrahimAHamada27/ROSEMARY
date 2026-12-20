@@ -12,6 +12,8 @@ export interface Branch {
     lng: number;
   };
   mapsUrl: string;
+  /** صفحة تقييمات الفرع على جوجل ماب */
+  reviewsUrl?: string;
   highlight: string;
 }
 
@@ -30,8 +32,6 @@ export interface RestaurantInfo {
   services: string[];
   cateringNote: string;
   charityNote: string;
-  /** لينك تقييمات جوجل (يفضل لينك "اكتب تقييم" من Google Business Profile) */
-  reviewsUrl: string;
   branches: Branch[];
   socials: SocialLink[];
 }
