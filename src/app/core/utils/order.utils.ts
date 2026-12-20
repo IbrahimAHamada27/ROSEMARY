@@ -83,46 +83,49 @@ export interface OrderSummary {
   scheduledFor?: string;
 }
 
-/** نص رسالة الواتساب اللي بتوصل للفرع. */
+/** نص رسالة الواتساب اللي بتوصل للفرع — مقسمة أقسام واضحة عشان الكاشير يقراها بسرعة. */
 export function buildOrderMessage(order: OrderSummary): string {
   const { branch, type, zone, lines, customer, payment, scheduledFor } = order;
   const subtotal = cartSubtotal(lines);
   const fee = type === 'delivery' ? deliveryFee(branch, zone, subtotal) : undefined;
-  const sep = '━━━━━━━━━━━━';
+  const rule = '━━━━━━━━━━━━━━';
+  const section = (title: string) => ['', `*${title}*`, rule];
 
   const out: string[] = [];
-  out.push('*طلب جديد من موقع روزماري*');
-  out.push(`الفرع: ${branch.label}`);
-  out.push(`نوع الطلب: ${type === 'delivery' ? 'توصيل' : 'استلام من الفرع'}`);
-  out.push(`الميعاد: ${scheduledFor ? `*حجز — ${scheduledFor}*` : 'في أقرب وقت'}`);
-  out.push(sep);
+  out.push('🌿 *روزماري | طلب جديد من الموقع*');
+  out.push(rule);
+  out.push(`📍 *الفرع:* ${branch.label}`);
+  out.push(`${type === 'delivery' ? '🛵' : '🏪'} *نوع الطلب:* ${type === 'delivery' ? 'توصيل' : 'استلام من الفرع'}`);
+  out.push(`🕒 *الميعاد:* ${scheduledFor ? `حجز — ${scheduledFor}` : 'في أقرب وقت'}`);
 
+  out.push(...section(`🧾 الأصناف (${lines.reduce((n, l) => n + l.qty, 0)})`));
   lines.forEach((line, i) => {
-    const size = line.variantLabel ? ` (${line.variantLabel})` : '';
-    out.push(`${i + 1}) ${line.name}${size} × ${line.qty}`);
-    if (line.options.length) out.push(`   الاختيار: ${line.options.join('، ')}`);
+    if (i > 0) out.push('');
+    const size = line.variantLabel ? ` — ${line.variantLabel}` : '';
+    out.push(`*${i + 1}. ${line.name}*${size}`);
+    out.push(`   ${line.qty} × ${lineUnitPrice(line)} = *${formatMoney(lineTotal(line))}*`);
+    if (line.options.length) out.push(`   ▫️ الاختيار: ${line.options.join('، ')}`);
     if (line.addons.length) {
-      out.push(`   إضافات: ${line.addons.map((a) => `${a.name} (+${a.price})`).join('، ')}`);
+      out.push(`   ▫️ إضافات: ${line.addons.map((a) => `${a.name} (+${a.price})`).join('، ')}`);
     }
-    if (line.note.trim()) out.push(`   ملاحظة: ${line.note.trim()}`);
-    out.push(`   = ${formatMoney(lineTotal(line))}`);
+    if (line.note.trim()) out.push(`   ▫️ ملاحظة: ${line.note.trim()}`);
   });
 
-  out.push(sep);
-  out.push(`إجمالي الأصناف: ${formatMoney(subtotal)}`);
+  out.push(...section('💰 الحساب'));
+  out.push(`الأصناف: ${formatMoney(subtotal)}`);
   if (fee && zone) {
     if (fee.free) {
       out.push(`التوصيل (${zone.name}): مجاني`);
     } else {
-      const confirm = fee.min !== fee.max ? ' (يتأكد مع الفرع)' : '';
+      const confirm = fee.min !== fee.max ? ' — يتأكد مع الفرع' : '';
       out.push(`التوصيل (${zone.name}): ${formatMoney(fee.min, fee.max)}${confirm}`);
     }
-    out.push(`*الإجمالي: ${formatMoney(subtotal + fee.min, subtotal + fee.max)}*`);
+    out.push(`✅ *الإجمالي: ${formatMoney(subtotal + fee.min, subtotal + fee.max)}*`);
   } else {
-    out.push(`*الإجمالي: ${formatMoney(subtotal)}*`);
+    out.push(`✅ *الإجمالي: ${formatMoney(subtotal)}*`);
   }
 
-  out.push(sep);
+  out.push(...section('👤 بيانات العميل'));
   out.push(`الاسم: ${customer.name.trim()}`);
   out.push(`الموبايل: ${customer.phone.trim()}`);
   if (type === 'delivery') {
@@ -131,9 +134,18 @@ export function buildOrderMessage(order: OrderSummary): string {
     if (customer.landmark.trim()) out.push(`علامة مميزة: ${customer.landmark.trim()}`);
   }
   if (customer.people.trim()) out.push(`عدد الأفراد: ${customer.people.trim()}`);
-  const paymentNote = payment.account ? ` على ${payment.account} (هبعت صورة التحويل)` : '';
-  out.push(`طريقة الدفع: ${payment.name}${paymentNote}`);
-  if (customer.notes.trim()) out.push(`ملاحظات: ${customer.notes.trim()}`);
+
+  out.push(...section('💳 الدفع'));
+  out.push(payment.name);
+  if (payment.account) {
+    out.push(`رقم التحويل: ${payment.account}`);
+    out.push('هبعت صورة التحويل في المحادثة دي.');
+  }
+
+  if (customer.notes.trim()) {
+    out.push(...section('📝 ملاحظات'));
+    out.push(customer.notes.trim());
+  }
 
   return out.join('\n');
 }
