@@ -30,6 +30,8 @@ export interface RestaurantInfo {
   services: string[];
   cateringNote: string;
   charityNote: string;
+  /** لينك تقييمات جوجل (يفضل لينك "اكتب تقييم" من Google Business Profile) */
+  reviewsUrl: string;
   branches: Branch[];
   socials: SocialLink[];
 }

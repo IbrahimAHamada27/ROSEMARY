@@ -1,8 +1,12 @@
 <div class="app-shell">
-  <app-header />
+  @if (!bare()) {
+    <app-header />
+  }
   <main class="main-content">
     <router-outlet />
   </main>
-  <app-footer />
+  @if (!bare()) {
+    <app-footer />
+  }
   <app-product-modal />
 </div>

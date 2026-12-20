@@ -10,6 +10,8 @@ export const RESTAURANT_INFO: RestaurantInfo = {
     'نوفر وجبات متكاملة للمصانع والشركات بمعايير عالية من الجودة والنظافة والتزام في المواعيد وتنوع في المنيو، كما نقدم خدمات كاترينج للأفراح والمناسبات بإدارة احترافية وطعم مميز.',
   charityNote:
     'نوفر جميع وجبات الإطعام الخيري بأسعار مميزة للكميات.',
+  // TODO: بدّل ده بلينك "اكتب تقييم" الرسمي من Google Business Profile (g.page/r/.../review)
+  reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85+%D8%B1%D9%88%D8%B2%D9%85%D8%A7%D8%B1%D9%8A+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1',
   branches: [
     {
       id: 'sheraton',
