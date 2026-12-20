@@ -25,68 +25,11 @@
           <p class="modal-desc">{{ product.description || category()?.note }}</p>
         }
 
-        @if (product.variants && product.variants.length > 0) {
-          <div class="option-group">
-            <label class="group-label">الأحجام والأسعار المتوفرة:</label>
-            <div class="chips-grid">
-              @for (v of product.variants; track v.label) {
-                <button
-                  type="button"
-                  class="choice-chip"
-                  [class.active]="selectedVariant()?.label === v.label"
-                  (click)="selectedVariant.set(v)"
-                >
-                  <span>{{ v.label }}</span>
-                  <strong class="font-numbers">{{ v.price }} ج.م</strong>
-                </button>
-              }
-            </div>
-          </div>
-        }
-
-        @if (product.options && product.options.length > 0) {
-          <div class="option-group">
-            <label class="group-label">
-              @if (product.categoryId === 'meals') {
-                اختر 2 من الأصناف الجانبية:
-              } @else {
-                اختر النوع / الإضافة:
-              }
-            </label>
-            <div class="chips-grid">
-              @for (opt of product.options; track opt) {
-                <button
-                  type="button"
-                  class="choice-chip"
-                  [class.active]="selectedOptions().includes(opt)"
-                  (click)="toggleOption(opt)"
-                >
-                  {{ opt }}
-                </button>
-              }
-            </div>
-          </div>
-        }
-
-        @if (product.addons && product.addons.length > 0) {
-          <div class="option-group">
-            <label class="group-label">إضافات متوفرة عند الطلب:</label>
-            <div class="chips-grid">
-              @for (addon of product.addons; track addon.id) {
-                <span class="choice-tag">{{ addon.name }}</span>
-              }
-            </div>
-          </div>
-        }
-
-        <div class="price-summary-row">
-          <span>السعر</span>
-          <strong class="font-numbers text-gold-gradient">{{ displayPrice() }} ج.م</strong>
-        </div>
+        <app-item-order-form [item]="product" (added)="close()" />
       </div>
 
       <div class="modal-footer">
-        <a [routerLink]="['/menu', product.id]" (click)="close()" class="btn-terracotta full-btn">
+        <a [routerLink]="['/menu', product.id]" (click)="close()" class="detail-link">
           عرض صفحة الصنف كاملة
         </a>
       </div>

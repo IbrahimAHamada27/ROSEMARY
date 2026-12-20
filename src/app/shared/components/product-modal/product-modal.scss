@@ -103,59 +103,6 @@
   color: var(--text-secondary);
 }
 
-.option-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.group-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--brand-olive);
-}
-
-.chips-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.choice-chip,
-.choice-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0.48rem 0.95rem;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-page);
-  color: var(--brand-olive);
-  font-size: 0.88rem;
-}
-
-.choice-chip.active {
-  border-color: var(--brand-olive);
-  background: var(--brand-olive);
-  color: var(--brand-cream);
-}
-
-.price-summary-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-warm);
-  border: 1px solid var(--border-subtle);
-
-  strong {
-    font-size: 1.35rem;
-    color: var(--brand-terracotta);
-  }
-}
-
 .modal-footer {
   display: flex;
   flex-direction: column;

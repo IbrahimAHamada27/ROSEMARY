@@ -18,6 +18,11 @@ export const routes: Routes = [
     title: 'روزماري — تفاصيل الصنف',
   },
   {
+    path: 'cart',
+    loadComponent: () => import('./pages/cart/cart').then((m) => m.CartComponent),
+    title: 'روزماري — السلة وإتمام الطلب',
+  },
+  {
     path: 'about',
     loadComponent: () => import('./pages/about/about').then((m) => m.AboutComponent),
     title: 'روزماري — عن روزماري',

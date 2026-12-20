@@ -30,67 +30,19 @@
             </div>
           </div>
           <div class="price-tag">
-            <span class="font-numbers text-gold-gradient">{{ displayPrice() }}</span>
+            @if (priceRange().max) {
+              <small>من</small>
+            }
+            <span class="font-numbers text-gold-gradient">{{ priceRange().min }}</span>
             <small>ج.م</small>
           </div>
         </div>
 
-        @if (product.variants && product.variants.length > 0) {
-          <div class="detail-group">
-            <label>الأحجام والأسعار المتوفرة:</label>
-            <div class="chips">
-              @for (v of product.variants; track v.label) {
-                <button
-                  type="button"
-                  class="chip"
-                  [class.active]="selectedVariant()?.label === v.label"
-                  (click)="selectedVariant.set(v)"
-                >
-                  <span>{{ v.label }}</span>
-                  <strong class="font-numbers">{{ v.price }} ج.م</strong>
-                </button>
-              }
-            </div>
-          </div>
-        }
-
-        @if (product.options && product.options.length > 0) {
-          <div class="detail-group">
-            <label>
-              @if (product.categoryId === 'meals') {
-                اختر 2 من الأصناف الجانبية:
-              } @else {
-                اختر النوع / الإضافة:
-              }
-            </label>
-            <div class="chips">
-              @for (opt of product.options; track opt) {
-                <button
-                  type="button"
-                  class="chip"
-                  [class.active]="selectedOptions().includes(opt)"
-                  (click)="toggleOption(opt)"
-                >
-                  {{ opt }}
-                </button>
-              }
-            </div>
-          </div>
-        }
-
-        @if (product.addons && product.addons.length > 0) {
-          <div class="detail-group">
-            <label>إضافات متوفرة عند الطلب:</label>
-            <div class="chips">
-              @for (addon of product.addons; track addon.id) {
-                <span class="chip">{{ addon.name }}</span>
-              }
-            </div>
-          </div>
-        }
+        <app-item-order-form class="detail-order" [item]="product" />
 
         <div class="detail-actions">
-          <a href="tel:01116022063" class="btn-terracotta">
+          <span class="call-hint">أو اطلب بالتليفون:</span>
+          <a href="tel:01116022063" class="btn-outline-gold">
             اتصال فرع العبور: <span class="font-numbers">01116022063</span>
           </a>
           <a href="tel:01019338661" class="btn-outline-gold">

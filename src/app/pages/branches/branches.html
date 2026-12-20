@@ -26,6 +26,12 @@
               <span class="lbl">العنوان:</span>
               <span>{{ branch.address }}</span>
             </div>
+            @if (hoursFor(branch); as hours) {
+              <div class="detail-item">
+                <span class="lbl">مواعيد العمل:</span>
+                <span>{{ hours }}</span>
+              </div>
+            }
             <div class="detail-item">
               <span class="lbl">الخدمات المتاحة:</span>
               <span>{{ branch.services.join(' – ') }}</span>

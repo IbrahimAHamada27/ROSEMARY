@@ -1,0 +1,259 @@
+<section class="cart-page">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-kicker">اطلب أونلاين</span>
+      <h1 class="section-title">سلة الطلبات</h1>
+      <p class="section-subtitle">راجع طلبك واكتب بياناتك، والطلب هيتبعت للفرع على الواتساب.</p>
+      <app-ornament-divider />
+    </header>
+
+    @if (sentUrl()) {
+      <div class="sent-card royal-card" role="status">
+        <h2>فتحنالك الواتساب برسالة الطلب</h2>
+        <p>
+          دوس <strong>إرسال</strong> في الواتساب عشان الطلب يوصل لـ{{ branch()?.label }}، والفرع هيأكد معاك.
+          @if (payment().account) {
+            ولو هتدفع {{ payment().name }}، حوّل على
+            <strong class="font-numbers">{{ payment().account }}</strong> وابعت صورة التحويل في نفس المحادثة.
+          }
+        </p>
+        <div class="sent-actions">
+          <a [href]="sentUrl()" target="_blank" rel="noopener" class="btn-outline-olive">الواتساب مافتحش؟ افتحه تاني</a>
+          <button type="button" class="btn-terracotta" (click)="finish()">بعت الطلب — فضّي السلة</button>
+        </div>
+      </div>
+    }
+
+    @if (!cart.lines().length) {
+      <div class="empty-card royal-card">
+        <img src="images/brand/primary-emblem.webp" alt="" class="empty-emblem" />
+        <h2>السلة فاضية</h2>
+        <p>اختار أصنافك من المنيو ودوس «أضف»، وبعدين ارجع هنا تكمّل الطلب.</p>
+        <a routerLink="/menu" class="btn-terracotta">تصفح المنيو</a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+        <div class="cart-main">
+          <!-- الأصناف -->
+          <section class="panel royal-card" aria-labelledby="items-title">
+            <div class="panel-head">
+              <h2 id="items-title">الأصناف</h2>
+              <a routerLink="/menu" class="panel-link">+ أضف أصناف تانية</a>
+            </div>
+
+            <ul class="lines">
+              @for (line of cart.lines(); track line.key) {
+                <li class="line" [class.unavailable]="unavailableLines().includes(line)">
+                  <div class="line-thumb" [class.logo-fallback]="!line.image">
+                    <img [src]="imageFor(line)" [alt]="line.name" loading="lazy" />
+                  </div>
+                  <div class="line-info">
+                    <a [routerLink]="['/menu', line.itemId]" class="line-name">{{ line.name }}</a>
+                    <div class="line-meta">
+                      @if (line.variantLabel) {
+                        <span class="meta-chip">{{ line.variantLabel }}</span>
+                      }
+                      @for (opt of line.options; track opt) {
+                        <span class="meta-chip">{{ opt }}</span>
+                      }
+                      @for (a of line.addons; track a.name) {
+                        <span class="meta-chip">+ {{ a.name }}</span>
+                      }
+                    </div>
+                    @if (line.note) {
+                      <p class="line-note">ملاحظة: {{ line.note }}</p>
+                    }
+                    @if (unavailableLines().includes(line)) {
+                      <p class="line-warn">مش متاح في {{ branch()?.label }}</p>
+                    }
+                    <span class="line-unit font-numbers">{{ lineUnitPrice(line) }} ج.م للواحد</span>
+                  </div>
+                  <div class="line-side">
+                    <div class="qty-stepper" role="group" [attr.aria-label]="'كمية ' + line.name">
+                      <button type="button" (click)="changeQty(line, 1)" aria-label="زوّد">+</button>
+                      <span class="font-numbers">{{ line.qty }}</span>
+                      <button type="button" (click)="changeQty(line, -1)" aria-label="قلل">−</button>
+                    </div>
+                    <strong class="line-total font-numbers">{{ lineTotal(line) }} ج.م</strong>
+                    <button type="button" class="remove-btn" (click)="cart.remove(line.key)">حذف</button>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+
+          <!-- طريقة الاستلام -->
+          <section class="panel royal-card" aria-labelledby="type-title">
+            <h2 id="type-title">طريقة الاستلام</h2>
+            <div class="segmented" role="radiogroup" aria-label="طريقة الاستلام">
+              <button type="button" role="radio" [attr.aria-checked]="type() === 'delivery'"
+                [class.active]="type() === 'delivery'" (click)="type.set('delivery')">توصيل</button>
+              <button type="button" role="radio" [attr.aria-checked]="type() === 'pickup'"
+                [class.active]="type() === 'pickup'" (click)="type.set('pickup')">استلام من الفرع</button>
+            </div>
+
+            @if (type() === 'delivery') {
+              <label class="field">
+                <span class="field-label">منطقة التوصيل</span>
+                <select [ngModel]="zoneId()" (ngModelChange)="zoneId.set($event)"
+                  [class.invalid]="submitted() && !zone()">
+                  <option value="" disabled>اختار منطقتك</option>
+                  @for (b of branches; track b.branchId) {
+                    <optgroup [label]="'من ' + b.label">
+                      @for (z of b.zones; track z.id) {
+                        <option [value]="z.id">{{ z.name }} — {{ formatMoney(z.fee, z.feeMax ?? z.fee) }}</option>
+                      }
+                    </optgroup>
+                  }
+                </select>
+                <span class="field-hint">منطقتك مش موجودة؟ كلمنا على الفرع الأقرب ليك.</span>
+              </label>
+            } @else {
+              <div class="branch-options" role="radiogroup" aria-label="الفرع">
+                @for (b of branches; track b.branchId) {
+                  <button type="button" role="radio" class="branch-option"
+                    [attr.aria-checked]="pickupBranchId() === b.branchId"
+                    [class.active]="pickupBranchId() === b.branchId"
+                    [class.invalid]="submitted() && !branch()"
+                    (click)="pickupBranchId.set(b.branchId)">
+                    <strong>{{ b.label }}</strong>
+                    <span>{{ b.hoursLabel }}</span>
+                    <span class="font-numbers">{{ b.phone }}</span>
+                  </button>
+                }
+              </div>
+            }
+
+            @if (branch(); as b) {
+              <div class="branch-info">
+                <p>
+                  الطلب هيروح لـ<strong>{{ b.label }}</strong> •
+                  مواعيد الفرع {{ b.hoursLabel }}
+                </p>
+                <p>{{ b.prepTime }}@if (type() === 'delivery') {، و{{ b.deliveryTime }}}.</p>
+                @if (!isOpen()) {
+                  <p class="closed-note">الفرع مقفول دلوقتي. تقدر تبعت الطلب والفرع هيرد عليك أول ما يفتح.</p>
+                }
+                @if (b.unavailableNote && unavailableLines().length) {
+                  <p class="closed-note">{{ b.unavailableNote }}</p>
+                }
+              </div>
+            }
+          </section>
+
+          <!-- البيانات -->
+          <section class="panel royal-card" aria-labelledby="info-title">
+            <h2 id="info-title">بياناتك</h2>
+            <div class="fields-grid">
+              <label class="field">
+                <span class="field-label">الاسم</span>
+                <input type="text" autocomplete="name" [ngModel]="name()" (ngModelChange)="name.set($event)"
+                  [class.invalid]="submitted() && name().trim().length < 2" />
+              </label>
+              <label class="field">
+                <span class="field-label">رقم الموبايل (واتساب)</span>
+                <input type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"
+                  [ngModel]="phone()" (ngModelChange)="phone.set($event)"
+                  [class.invalid]="submitted() && !phoneValid()" />
+              </label>
+              @if (type() === 'delivery') {
+                <label class="field wide">
+                  <span class="field-label">العنوان بالتفصيل</span>
+                  <textarea rows="2" autocomplete="street-address"
+                    placeholder="الشارع، رقم العمارة، الدور، رقم الشقة"
+                    [ngModel]="address()" (ngModelChange)="address.set($event)"
+                    [class.invalid]="submitted() && address().trim().length < 6"></textarea>
+                </label>
+                <label class="field">
+                  <span class="field-label">علامة مميزة (اختياري)</span>
+                  <input type="text" placeholder="جنب / قدام…" [ngModel]="landmark()"
+                    (ngModelChange)="landmark.set($event)" />
+                </label>
+              }
+              <label class="field">
+                <span class="field-label">عدد الأفراد (اختياري)</span>
+                <input type="number" min="1" inputmode="numeric" [ngModel]="people()"
+                  (ngModelChange)="people.set($event?.toString() ?? '')" />
+              </label>
+              <label class="field wide">
+                <span class="field-label">ملاحظات على الطلب (اختياري)</span>
+                <textarea rows="2" placeholder="ميعاد معين، طلب خاص…" [ngModel]="notes()"
+                  (ngModelChange)="notes.set($event)"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <!-- الدفع -->
+          <section class="panel royal-card" aria-labelledby="pay-title">
+            <h2 id="pay-title">طريقة الدفع</h2>
+            <div class="pay-options" role="radiogroup" aria-label="طريقة الدفع">
+              @for (p of payments; track p.id) {
+                <button type="button" role="radio" class="pay-option"
+                  [attr.aria-checked]="paymentId() === p.id" [class.active]="paymentId() === p.id"
+                  (click)="paymentId.set(p.id)">
+                  {{ p.name }}
+                </button>
+              }
+            </div>
+            <p class="field-hint">{{ payment().hint }}</p>
+            @if (payment().account; as account) {
+              <div class="account-box">
+                <span>رقم {{ payment().name }}</span>
+                <strong class="font-numbers" dir="ltr">{{ account }}</strong>
+                <button type="button" class="copy-btn" (click)="copy(account)">
+                  {{ copied() === account ? 'اتنسخ ✓' : 'انسخ' }}
+                </button>
+              </div>
+            }
+          </section>
+        </div>
+
+        <!-- الملخص -->
+        <aside class="cart-summary royal-card" aria-labelledby="sum-title">
+          <h2 id="sum-title">ملخص الطلب</h2>
+          <dl class="sum-rows">
+            <div>
+              <dt>الأصناف (<span class="font-numbers">{{ cart.count() }}</span>)</dt>
+              <dd class="font-numbers">{{ formatMoney(cart.subtotal()) }}</dd>
+            </div>
+            @if (type() === 'delivery') {
+              <div>
+                <dt>التوصيل</dt>
+                <dd class="font-numbers">
+                  @if (fee(); as f) {
+                    @if (f.free) { مجاني } @else { {{ formatMoney(f.min, f.max) }} }
+                  } @else {
+                    <span class="muted">اختار المنطقة</span>
+                  }
+                </dd>
+              </div>
+            }
+            <div class="sum-total">
+              <dt>الإجمالي</dt>
+              <dd class="font-numbers">{{ totalLabel() }}</dd>
+            </div>
+          </dl>
+          @if (fee() && fee()!.min !== fee()!.max) {
+            <p class="field-hint">سعر التوصيل للمنطقة دي بيتأكد مع الفرع.</p>
+          }
+
+          @if (submitted() && errors().length) {
+            <ul class="error-list" role="alert">
+              @for (e of errors(); track e) {
+                <li>{{ e }}</li>
+              }
+            </ul>
+          }
+
+          <button type="button" class="btn-terracotta send-btn" (click)="send()">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.36-.53.05-1.03.25-3.46-.72-2.92-1.15-4.79-4.15-4.93-4.34-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.77-.36l.55.01c.18.01.41-.07.65.5.25.59.83 2.02.9 2.17.07.14.12.32.02.51-.1.2-.15.32-.29.49l-.44.51c-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.18 1.38z"/>
+            </svg>
+            ابعت الطلب على واتساب
+          </button>
+          <p class="send-hint">هيفتحلك واتساب برسالة الطلب جاهزة، دوس إرسال والفرع هيأكد معاك.</p>
+        </aside>
+      </div>
+    }
+  </div>
+</section>
