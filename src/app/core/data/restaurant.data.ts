@@ -20,7 +20,13 @@ export const RESTAURANT_INFO: RestaurantInfo = {
       address: 'شيراتون — متاح صالة وتوصيل واستلام',
       district: 'شيراتون',
       services: ['صالة', 'توصيل', 'استلام من الفرع'],
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sheraton+Cairo+Egypt',
+      coordinates: {
+        lat: 30.1083502,
+        lng: 31.3770072,
+      },
+      mapsUrl: 'https://maps.app.goo.gl/KQzRHeBMURTiKG7s7',
+      reviewsUrl:
+        'https://www.google.com/maps/place/Rosemary/@30.1083502,31.3770072,17z/data=!4m8!3m7!1s0x145817006d723349:0x27f61b66ebe3080f!8m2!3d30.1083502!4d31.3770072!9m1!1b1!16s%2Fg%2F11lzwdlw9b',
       highlight: 'يخدم منطقة شيراتون بصالة استقبال للضيوف وخدمات التوصيل والاستلام.',
     },
     {
