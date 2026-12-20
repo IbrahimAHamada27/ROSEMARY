@@ -66,7 +66,22 @@
         }
       </div>
 
-      <button type="button" class="details-btn" (click)="openDetails()">التفاصيل</button>
+      <div class="card-actions">
+        <button type="button" class="details-btn" (click)="openDetails()">التفاصيل</button>
+        <button
+          type="button"
+          class="add-btn"
+          [class.done]="justAdded()"
+          (click)="quickAdd()"
+          [attr.aria-label]="'أضف ' + item().name + ' للسلة'"
+        >
+          @if (justAdded()) {
+            اتضاف ✓
+          } @else {
+            + أضف
+          }
+        </button>
+      </div>
     </div>
   </div>
 </article>

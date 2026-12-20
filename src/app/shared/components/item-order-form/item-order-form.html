@@ -1,0 +1,101 @@
+@let product = item();
+
+@if (product.variants && product.variants.length > 0) {
+  <div class="option-group" role="group" aria-label="الحجم">
+    <span class="group-label">اختار الحجم:</span>
+    <div class="chips-grid">
+      @for (v of product.variants; track v.label) {
+        <button
+          type="button"
+          class="choice-chip"
+          [class.active]="selectedVariant()?.label === v.label"
+          [attr.aria-pressed]="selectedVariant()?.label === v.label"
+          (click)="selectedVariant.set(v)"
+        >
+          <span>{{ v.label }}</span>
+          <strong class="font-numbers">{{ v.price }} ج.م</strong>
+        </button>
+      }
+    </div>
+  </div>
+}
+
+@if (product.options && product.options.length > 0) {
+  <div class="option-group" role="group" aria-label="الاختيار">
+    <span class="group-label">
+      @if (isMeal()) {
+        اختار 2 من الأصناف الجانبية:
+      } @else {
+        اختار النوع:
+      }
+    </span>
+    <div class="chips-grid">
+      @for (opt of product.options; track opt) {
+        <button
+          type="button"
+          class="choice-chip"
+          [class.active]="selectedOptions().includes(opt)"
+          [attr.aria-pressed]="selectedOptions().includes(opt)"
+          (click)="toggleOption(opt)"
+        >
+          {{ opt }}
+        </button>
+      }
+    </div>
+  </div>
+}
+
+@if (product.addons && product.addons.length > 0) {
+  <div class="option-group" role="group" aria-label="الإضافات">
+    <span class="group-label">إضافات (اختياري):</span>
+    <div class="chips-grid">
+      @for (addon of product.addons; track addon.id) {
+        <button
+          type="button"
+          class="choice-chip"
+          [class.active]="isAddonSelected(addon)"
+          [attr.aria-pressed]="isAddonSelected(addon)"
+          (click)="toggleAddon(addon)"
+        >
+          <span>{{ addon.name }}</span>
+          @if (addon.price) {
+            <strong class="font-numbers">+{{ addon.price }}</strong>
+          }
+        </button>
+      }
+    </div>
+  </div>
+}
+
+<label class="option-group">
+  <span class="group-label">ملاحظة على الصنف (اختياري):</span>
+  <textarea
+    class="note-input"
+    rows="2"
+    maxlength="200"
+    placeholder="مثلاً: من غير بصل، التسوية كويسة، عدد الأفراد…"
+    [ngModel]="note()"
+    (ngModelChange)="note.set($event)"
+  ></textarea>
+</label>
+
+@if (onlyAtLabel()) {
+  <p class="availability-note">متاح من {{ onlyAtLabel() }} بس.</p>
+}
+
+<div class="order-row">
+  <div class="qty-stepper" role="group" aria-label="الكمية">
+    <button type="button" (click)="changeQty(1)" aria-label="زوّد الكمية">+</button>
+    <span class="font-numbers" aria-live="polite">{{ qty() }}</span>
+    <button type="button" (click)="changeQty(-1)" [disabled]="qty() <= 1" aria-label="قلل الكمية">−</button>
+  </div>
+
+  <button type="button" class="btn-terracotta add-btn" (click)="addToCart()">
+    <span>أضف للسلة</span>
+    <span class="add-total font-numbers">{{ total() }} ج.م</span>
+  </button>
+</div>
+
+@if (justAdded()) {
+  <p class="added-msg" role="status">اتضاف للسلة ✓</p>
+}

@@ -105,42 +105,14 @@
   }
 }
 
-.detail-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-
-  label {
-    font-weight: 700;
-    color: var(--brand-olive);
-    font-size: 0.94rem;
-  }
+.detail-order {
+  max-width: 640px;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-page);
-  color: var(--brand-olive);
-  font-size: 0.9rem;
-
-  &.active,
-  &:hover {
-    border-color: var(--brand-olive);
-    background: var(--brand-olive);
-    color: var(--brand-cream);
-  }
+.call-hint {
+  width: 100%;
+  font-size: 0.86rem;
+  color: var(--text-muted);
 }
 
 .detail-actions {

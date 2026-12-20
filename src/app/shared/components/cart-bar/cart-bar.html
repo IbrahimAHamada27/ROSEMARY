@@ -1,0 +1,15 @@
+@if (cart.count()) {
+  <div class="cart-bar-spacer" aria-hidden="true"></div>
+  <a routerLink="/cart" class="cart-bar" [class.pulse]="addedName()">
+    <span class="bar-count font-numbers">{{ cart.count() }}</span>
+    <span class="bar-text" aria-live="polite">
+      @if (addedName()) {
+        اتضاف: {{ addedName() }}
+      } @else {
+        السلة
+      }
+    </span>
+    <span class="bar-total font-numbers">{{ cart.subtotal() }} ج.م</span>
+    <span class="bar-cta">كمّل الطلب ←</span>
+  </a>
+}

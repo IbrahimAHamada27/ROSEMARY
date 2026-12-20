@@ -9,9 +9,12 @@
 - Branches: https://www.rosemaryeg.com/branches
 - About: https://www.rosemaryeg.com/about
 - Contact: https://www.rosemaryeg.com/contact
+- Online order (cart → WhatsApp): https://www.rosemaryeg.com/cart
 
 ## Branches & Contact (3 Branches)
 1. **فرع شيراتون (Sheraton Branch)**
+   - Address: 45 شارع 20، مساكن التعمير، شيراتون، مصر الجديدة
+   - Hours: 10:00 AM – 12:00 AM
    - Phone / WhatsApp: 01019338661 (+201019338661)
    - Services: Delivery, Takeaway
 2. **فرع العبور — جامع التيسير (El Obour Branch - Al Tayseer)**

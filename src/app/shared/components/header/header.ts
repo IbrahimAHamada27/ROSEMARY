@@ -1,6 +1,7 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { BranchService } from '../../../core/services/branch.service';
+import { CartService } from '../../../core/services/cart.service';
 
 @Component({
   selector: 'app-header',
@@ -12,6 +13,7 @@ import { BranchService } from '../../../core/services/branch.service';
 export class HeaderComponent {
   private readonly branchService = inject(BranchService);
 
+  readonly cart = inject(CartService);
   readonly info = this.branchService.getRestaurantInfo();
   readonly isScrolled = signal(false);
   readonly mobileMenuOpen = signal(false);

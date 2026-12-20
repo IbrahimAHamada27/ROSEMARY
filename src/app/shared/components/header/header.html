@@ -25,6 +25,18 @@
 
     <!-- Order CTA & Mobile Toggle -->
     <div class="header-actions">
+      <a routerLink="/cart" class="cart-link" (click)="closeAllMenus()"
+        [attr.aria-label]="'السلة' + (cart.count() ? ' (' + cart.count() + ')' : '')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l-1.2 11.1A2 2 0 0 1 14.8 20H9.2a2 2 0 0 1-2-1.9L6 7z"></path>
+          <path d="M9 7V6a3 3 0 0 1 6 0v1"></path>
+        </svg>
+        @if (cart.count()) {
+        <span class="cart-badge font-numbers">{{ cart.count() }}</span>
+        }
+      </a>
+
       <div class="call-dropdown-wrap">
         <button type="button" class="btn-terracotta header-cta" (click)="toggleCallMenu()"
           [attr.aria-expanded]="callMenuOpen()" aria-haspopup="true">
@@ -39,6 +51,10 @@
 
         @if (callMenuOpen()) {
         <div class="call-dropdown royal-card" role="menu">
+          <a routerLink="/menu" class="call-option" role="menuitem" (click)="closeAllMenus()">
+            <span class="opt-name">اطلب أونلاين من المنيو</span>
+            <span class="opt-num">واتساب ←</span>
+          </a>
           @for (branch of info.branches; track branch.id) {
           <a [href]="'tel:' + branch.phone" class="call-option" role="menuitem" (click)="closeAllMenus()">
             <span class="opt-name">{{ branch.name }}</span>
@@ -77,6 +93,9 @@
     <a routerLink="/about" routerLinkActive="active" (click)="closeAllMenus()">عن روزماري</a>
     <a routerLink="/branches" routerLinkActive="active" (click)="closeAllMenus()">الفروع</a>
     <a routerLink="/contact" routerLinkActive="active" (click)="closeAllMenus()">تواصل معنا</a>
+    <a routerLink="/cart" routerLinkActive="active" (click)="closeAllMenus()">
+      السلة@if (cart.count()) { (<span class="font-numbers">{{ cart.count() }}</span>)}
+    </a>
 
     <div class="mobile-branches">
       <a href="tel:01019338661" class="btn-outline-olive">
